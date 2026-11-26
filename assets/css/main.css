@@ -607,6 +607,11 @@ a,button{transition:color var(--dur) var(--ease)}
 .pre.is-open .pre__word{opacity:0;transition:opacity 1.5s cubic-bezier(.45,0,.25,1);animation:none}
 .pre.is-open .pre__plate{transform:scale(170);opacity:0;transition:transform 2s cubic-bezier(.7,0,.86,.28) 1s,opacity .6s ease 2.5s}
 
+/* Весь сайт на чистом белом: молочная подложка у блоков убрана */
+:root{--c-tint:#FFFFFF}
+.sec--tint{background:#fff}
+.shop.is-on{background:transparent}
+.marquee__track article{border:1px solid var(--c-line)}
 /* Шаги без фото: крупная цифра, тонкая линия, свободные отступы */
 .steps{gap:0 48px}
 .step{padding:0 0 8px}
