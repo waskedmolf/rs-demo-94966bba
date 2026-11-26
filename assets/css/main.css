@@ -583,6 +583,8 @@ a,button{transition:color var(--dur) var(--ease)}
 .lay__title{font-size:19px}
 .tab{letter-spacing:.1em;font-size:clamp(13px,1vw,15px)}
 #catalog .tab.is-on{font-weight:600!important}
+/* Веер слоёв: убираем «торец» листа — на белом фоне он тёмной полоской выпирал у выреза */
+.fan__sheet>path:first-child{display:none}
 /* Шаги без фото: крупная цифра, тонкая линия, свободные отступы */
 .steps{gap:0 48px}
 .step{padding:0 0 8px}
