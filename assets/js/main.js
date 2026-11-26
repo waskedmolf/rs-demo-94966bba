@@ -270,8 +270,8 @@
     if (opened) return; opened = true; if (!pre || pre.classList.contains('is-open') || pre.classList.contains('is-done')) { play(clips[0]); return; }
     setTimeout(function () {
       pre.classList.add('is-open'); play(clips[0]);
-      setTimeout(function () { pre.classList.remove('is-open'); pre.classList.add('is-done'); }, 2400);
-    }, Math.max(0, 1600 - (Date.now() - t0)));
+      setTimeout(function () { pre.classList.remove('is-open'); pre.classList.add('is-done'); }, 3200);
+    }, Math.max(0, 2500 - (Date.now() - t0)));
   }
   if (document.readyState === 'complete') openPre(); else window.addEventListener('load', openPre, { once: true });
   setTimeout(openPre, 5000);
