@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rock Stone — вопросы и ответы</title>
 <meta name="robots" content="noindex, nofollow">
-<script src="./support.js?v=mx34rf74"></script>
+<script src="./support.js?v=mx34weg0"></script>
 </head>
 <body>
 <x-dc>
@@ -682,6 +682,10 @@ a,button{transition:color var(--dur) var(--ease)}
 .sec:not(.px)+.fan-sec{padding-top:0!important;align-items:flex-start}
 /* Телефоны в меню — шрифтом текста (Manrope), как в подвале */
 .rs-page .menu__side a[href^="tel:"]{font-family:var(--f-text)!important;font-weight:500!important;font-size:28px!important;letter-spacing:0;line-height:1.35}
+/* Появление верхнего блока при открытии внутренних страниц: элементы поднимаются и проявляются по очереди */
+@keyframes introUp{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+.intro{animation:introUp 1.25s var(--ease) both;animation-delay:.15s}
+.intro--1{animation-delay:.3s}.intro--2{animation-delay:.45s}.intro--3{animation-delay:.6s}.intro--4{animation-delay:.75s}.intro--5{animation-delay:.9s}
 /* Шаги без фото: крупная цифра, тонкая линия, свободные отступы */
 .steps{gap:0 48px}
 .step{padding:0 0 8px}
@@ -845,17 +849,17 @@ a,button{transition:color var(--dur) var(--ease)}
 
 <section class="fqp" id="faq">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a><span aria-hidden="true">/</span><span>Вопросы и ответы</span></nav>
+    <nav class="crumbs intro intro--0" aria-label="Хлебные крошки"><a href="index.html">Главная</a><span aria-hidden="true">/</span><span>Вопросы и ответы</span></nav>
     <div class="fqp__grid">
       <div class="fqp__side">
-        <h1 class="fqp__title" data-anim="up" data-d="1">Вопросы и&#160;ответы</h1>
-        <p class="lead" data-anim="up" data-d="2" style="max-width: 460px">Собрали то, о чём нас спрашивают чаще всего: что это за материал, как его монтировать, как ухаживать и как заказать.</p>
+        <h1 class="fqp__title intro intro--1">Вопросы и&#160;ответы</h1>
+        <p class="lead intro intro--2" style="max-width: 460px">Собрали то, о чём нас спрашивают чаще всего: что это за материал, как его монтировать, как ухаживать и как заказать.</p>
         <div data-anim="up" data-d="3" style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start; padding-top: 12px">
           <span style="font-size: 15px; color: var(--c-muted)">Не нашли ответ?</span>
           <button class="btn btn--dark" type="button" onClick="{{openModal}}"><span class="btn__in">Задать вопрос</span><span class="btn__in btn__in--hover" aria-hidden="true">Задать вопрос</span></button>
         </div>
       </div>
-      <div class="pacc">
+      <div class="pacc intro intro--3">
         <div class="pacc__it">
           <button class="pacc__head {{fqc0}}" type="button" aria-expanded="{{fqe0}}" onClick="{{fqt0}}"><span>Где можно выбрать и приобрести каменный шпон в Ташкенте?</span><span class="pacc__ic" aria-hidden="true"></span></button>
           <div class="faq__body {{fqc0}}"><div>
