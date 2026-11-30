@@ -1,8 +1,23 @@
-@font-face{font-family:"Phenomena";src:url("../media/e694710b376ec9d4e8cb4f78016285fb.otf") format("opentype");font-weight:300;font-style:normal;font-display:swap}
-@font-face{font-family:"Phenomena";src:url("../media/834395705d03ff9f6de7b9d0241884dc.otf") format("opentype");font-weight:400 500;font-style:normal;font-display:swap}
-@font-face{font-family:"Phenomena";src:url("../media/847a8f0db2eae4ca33ddc3b175d87aba.otf") format("opentype");font-weight:600 700;font-style:normal;font-display:swap}
-@font-face{font-family:"Phenomena";src:url("../media/9675ca59c618f5479c0f4e526b98355a.otf") format("opentype");font-weight:800;font-style:normal;font-display:swap}
-@font-face{font-family:"Phenomena";src:url("../media/a9dc87c2e1c485feacbd194217dc2900.otf") format("opentype");font-weight:900;font-style:normal;font-display:swap}
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rock Stone — стать партнёром</title>
+<meta name="robots" content="noindex, nofollow">
+<script src="./support.js?v=mx31vpun"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Tenor+Sans&display=swap">
+<style>
+@font-face{font-family:"Phenomena";src:url("media/e694710b376ec9d4e8cb4f78016285fb.jpg") format("opentype");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Phenomena";src:url("media/834395705d03ff9f6de7b9d0241884dc.jpg") format("opentype");font-weight:400 500;font-style:normal;font-display:swap}
+@font-face{font-family:"Phenomena";src:url("media/847a8f0db2eae4ca33ddc3b175d87aba.jpg") format("opentype");font-weight:600 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Phenomena";src:url("media/9675ca59c618f5479c0f4e526b98355a.jpg") format("opentype");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"Phenomena";src:url("media/a9dc87c2e1c485feacbd194217dc2900.jpg") format("opentype");font-weight:900;font-style:normal;font-display:swap}
 /* ===== ТОКЕНЫ (палитра брендбука) ===== */
 :root{
   --c-cream:#FFF5E8; --c-sand:#BB925A; --c-bronze:#8F6C44; --c-accent:#7B5126; --c-dark:#3B2C23; --c-dark-2:#241A14;
@@ -374,7 +389,7 @@ a{color:inherit}a:hover{color:var(--c-accent)}
 .pre{--pw:min(64vw,460px);position:fixed;left:0;top:0;width:100%;height:100%;z-index:200;overflow:hidden}
 .is-pinjs .pre{position:absolute;top:var(--h0,0px);height:var(--vh,860px)}
 .pre__plate{position:absolute;inset:0;background:var(--c-dark-2);
-  -webkit-mask-image:url(../media/c67a9ad39a5bc7e2d66edd09ac193e4e.png),linear-gradient(#000,#000);mask-image:url(../media/c67a9ad39a5bc7e2d66edd09ac193e4e.png),linear-gradient(#000,#000);
+  -webkit-mask-image:url(media/c67a9ad39a5bc7e2d66edd09ac193e4e.jpg),linear-gradient(#000,#000);mask-image:url(media/c67a9ad39a5bc7e2d66edd09ac193e4e.jpg),linear-gradient(#000,#000);
   -webkit-mask-size:var(--pw) auto,100% 100%;mask-size:var(--pw) auto,100% 100%;
   -webkit-mask-position:center,center;mask-position:center,center;
   -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
@@ -593,7 +608,7 @@ a,button{transition:color var(--dur) var(--ease)}
    превращаясь в «окна» на первый экран, и плашка наезжает на зрителя */
 .pre__word{position:absolute;left:50%;top:50%;width:var(--pw);height:auto;aspect-ratio:1200/138;transform:translate(-50%,-50%);animation:none;transition:opacity 1.5s cubic-bezier(.45,0,.25,1)}
 .pre__word::before{content:"";position:absolute;inset:-3px;background:var(--c-dark-2)}
-.pre__word i{position:absolute;inset:0;background:url(../media/c67a9ad39a5bc7e2d66edd09ac193e4e.png) center/100% 100% no-repeat;opacity:0;transform:translateY(70%);animation:preL 1.1s cubic-bezier(.16,1,.3,1) forwards}
+.pre__word i{position:absolute;inset:0;background:url(media/c67a9ad39a5bc7e2d66edd09ac193e4e.jpg) center/100% 100% no-repeat;opacity:0;transform:translateY(70%);animation:preL 1.1s cubic-bezier(.16,1,.3,1) forwards}
 .pre__word i:nth-child(1){clip-path:inset(-60% 89.92% -60% 0.00%);animation-delay:0.20s}
 .pre__word i:nth-child(2){clip-path:inset(-60% 78.46% -60% 10.08%);animation-delay:0.29s}
 .pre__word i:nth-child(3){clip-path:inset(-60% 68.42% -60% 21.54%);animation-delay:0.38s}
@@ -612,11 +627,63 @@ a,button{transition:color var(--dur) var(--ease)}
 .sec--tint{background:#fff}
 .shop.is-on{background:transparent}
 .marquee__track article{border:1px solid var(--c-line)}
+/* Меню: шрифт заголовков (Tenor Sans, прописные, с разрядкой) */
+.menu__link{font-family:var(--f-display);font-weight:400;text-transform:uppercase;letter-spacing:.05em;font-size:clamp(22px,2.5vw,40px);line-height:1.5}
+@media (max-width:640px){.menu .menu__link{font-size:19px;letter-spacing:.04em;line-height:1.9}}
+/* Карточка товара v3: название ближе к фото; при наведении подпись и кнопка поднимаются, наезжая на фото */
+.prod__foot{height:52px;overflow:visible;z-index:2;background:var(--c-surface);transition:transform 1s var(--ease)}
+.prod__meta{padding-top:14px;transform:none}
+.prod__more{top:50px;bottom:auto}
+.prod:hover .prod__foot,.prod:focus-within .prod__foot{transform:translateY(-50px)}
+@media (max-width:1024px),(hover:none){
+  .prod__foot{height:112px}
+  .prod:hover .prod__foot,.prod:focus-within .prod__foot{transform:none}
+  .prod__more{top:auto;bottom:2px;opacity:1;transform:none}
+}
+/* Меню: «Каталог» выделен цветом и стрелкой */
+.menu .menu__link--hl{color:var(--c-sand)}
+.menu .menu__link--hl svg{display:inline-block;vertical-align:middle;position:relative;top:-.06em;margin-left:.45em;width:.62em;height:.62em;transition:transform var(--dur) var(--ease)}
+.menu .menu__link--hl:hover{color:#fff}
+.menu .menu__link--hl:hover svg{transform:translateX(8px)}
 /* Шаги без фото: крупная цифра, тонкая линия, свободные отступы */
 .steps{gap:0 48px}
 .step{padding:0 0 8px}
 .step__num{font-family:var(--f-display);font-size:60px;line-height:1;font-weight:400!important;letter-spacing:.02em;color:var(--c-sand);padding-bottom:28px;margin-bottom:8px;border-bottom:1px solid var(--c-line)}
 
+
+/* ===== СТАТЬ ПАРТНЁРОМ ===== */
+.prt{background:var(--c-surface);color:var(--c-ink);padding:28px 0 clamp(72px,8vw,150px)}
+.crumbs{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--c-muted)}
+.crumbs a{color:inherit;text-decoration:none;transition:color var(--dur) var(--ease)}.crumbs a:hover{color:var(--c-ink)}
+.crumbs span:last-child{color:var(--c-ink)}
+.prt__head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,104px);align-items:start;margin:clamp(40px,4vw,72px) 0 clamp(48px,5vw,96px)}
+.prt__title{margin:0;font-size:clamp(34px,4vw,72px)!important;line-height:1.08;text-transform:uppercase;letter-spacing:.045em}
+.prt__text{display:flex;flex-direction:column;gap:18px;max-width:640px}
+.prt__grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,120px);align-items:start;padding-top:clamp(40px,4vw,72px);border-top:1px solid var(--c-line)}
+.prt__ph{position:sticky;top:116px;aspect-ratio:4/5;overflow:hidden;border-radius:2px;background:#1a1512}
+.prt__ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pform{position:relative;display:flex;flex-direction:column;gap:clamp(36px,3vw,52px)}
+.pform__row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 36px}
+.pform__q{display:flex;flex-direction:column;gap:16px}
+.pform__q>b{font-size:18px;font-weight:500;line-height:1.35}
+.pform__q>small{font-size:14px;color:var(--c-muted);margin-top:-8px}
+.pchips{display:flex;flex-wrap:wrap;gap:10px}
+.pchip{height:46px;padding:0 20px;border:0;border-radius:2px;background:transparent;box-shadow:inset 0 0 0 1px var(--c-line);font-family:inherit;font-size:15px;color:var(--c-ink);cursor:pointer;transition:background var(--dur) var(--ease),color var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+.pchip:hover{box-shadow:inset 0 0 0 1px var(--c-accent)}
+.pchip.is-on{background:var(--c-dark);color:#fff;box-shadow:inset 0 0 0 1px var(--c-dark)}
+.pform__foot{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center}
+.pform__foot .btn{min-width:280px}
+.pform .form-ok{padding:clamp(40px,5vw,80px) 0;align-items:flex-start;text-align:left}
+@media (max-width:1024px){
+  .prt__head,.prt__grid{grid-template-columns:minmax(0,1fr)}
+  .prt__ph{position:relative;top:auto;aspect-ratio:4/3}
+}
+@media (max-width:640px){
+  .prt{padding-top:18px}
+  .pform__row{grid-template-columns:minmax(0,1fr)}
+  .pchip{height:44px;padding:0 16px;font-size:14px}
+  .pform__foot .btn{width:100%;min-width:0}
+}
 /* ===== АДАПТИВ ===== */
 .burger{display:none}.only-m{display:none}
 @media (max-width:1024px){
@@ -673,16 +740,480 @@ a,button{transition:color var(--dur) var(--ease)}
   footer nav{gap:0!important}
   section.px[style*="min-height: 680px"]{min-height:440px!important}
 }
+</style>
+</helmet>
 
-/* ===== WordPress ===== */
-html{scroll-behavior:smooth}
-html,body{margin:0;padding:0}
-body{background:var(--c-cream,#FFF5E8)}
-.prods.is-off{display:none}
-.modal__prod[hidden]{display:none}
-.admin-bar .hdr{top:32px}
-@media (max-width:782px){.admin-bar .hdr{top:46px}}
-.lead-form.is-busy button[data-click="send"]{opacity:.6;pointer-events:none}
-.rs-plain{max-width:860px;margin:0 auto;padding:160px 24px 100px;font-size:19px;line-height:1.6;color:var(--c-ink)}
-.rs-plain h1{font-weight:300;font-size:clamp(38px,4.8vw,64px);line-height:1.14;margin:0 0 32px}
-.rs-plain img{max-width:100%;height:auto}
+<div class="rs-page {{rootCls}}" ref="{{setRoot}}">
+
+<header class="hdr {{hdrCls}}">
+    <div class="wrap hdr__in">
+      <a href="index.html" aria-label="Rock Stone — на главную" style="display: flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0">
+        <img class="hdr__mark" src="media/7249ad910afb80faff0b5b6081a5b073.jpg" alt="">
+        <span class="hdr__word"><img class="hdr__word-l" src="media/c67a9ad39a5bc7e2d66edd09ac193e4e.jpg" alt="Rock Stone"><img class="hdr__word-d" src="media/f16829229f441d7b3d2c08916954cb02.jpg" alt="" aria-hidden="true"></span>
+      </a>
+      <div style="display: flex; align-items: center; gap: 14px; margin-left: auto">
+        <a class="btn btn--line hide-t" href="catalog.html" style="height: 48px; padding: 0 22px; font-size: 13px"><span class="btn__in"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v8M4.5 7L8 10.5 11.5 7M3 13.5h10"></path></svg> Скачать каталог</span><span class="btn__in btn__in--hover" aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v8M4.5 7L8 10.5 11.5 7M3 13.5h10"></path></svg> Скачать каталог</span></a>
+        <a class="btn btn--sand hide-m" href="#calc" onClick="{{consult}}" style="height: 48px; padding: 0 24px; font-size: 13px"><span class="btn__in">Консультация</span><span class="btn__in btn__in--hover" aria-hidden="true">Консультация</span></a>
+        <a class="hdr__call" href="tel:+998770309911" aria-label="Позвонить: +998 77 030-99-11"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3.5h4l1.6 4.6-2.2 1.5a12 12 0 0 0 6 6l1.5-2.2 4.6 1.6v4a1.5 1.5 0 0 1-1.6 1.5C10.6 19.900 4.100 13.400 3.500 5.100A1.500 1.500 0 0 1 5 3.500z"></path></svg></a>
+        <button class="menu-btn" type="button" aria-label="Открыть меню" onClick="{{openMenu}}"><span class="bars" aria-hidden="true"><i></i><i></i></span><b style="font-weight: 700">Меню</b></button>
+      </div>
+    </div>
+  </header>
+
+<div class="menu {{menuCls}}">
+    <div class="wrap" style="height: 100%; display: flex; flex-direction: column">
+      <div style="display: flex; align-items: center; justify-content: space-between; height: 104px; flex-shrink: 0">
+        <a href="index.html" onClick="{{closeMenu}}" aria-label="Rock Stone" style="display: flex; align-items: center; gap: 12px; text-decoration: none">
+          <img src="media/7249ad910afb80faff0b5b6081a5b073.jpg" alt="" style="height: 52px; width: auto">
+          <img src="media/c67a9ad39a5bc7e2d66edd09ac193e4e.jpg" alt="Rock Stone" style="height: 18px; width: auto">
+        </a>
+        <button class="menu-btn" type="button" aria-label="Закрыть меню" onClick="{{closeMenu}}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 2l12 12M14 2L2 14"></path></svg><b style="font-weight: 700">Закрыть</b></button>
+      </div>
+      <div class="menu__grid" style="flex: 1; display: flex; gap: clamp(32px, 8vw, 140px); align-items: center; padding-bottom: 48px; min-height: 0">
+        <nav class="menu__nav" style="flex: 1.5; min-width: 0">
+          <a class="menu__link" href="index.html" onClick="{{closeMenu}}">Главная</a>
+          <a class="menu__link menu__link--hl" href="catalog.html" onClick="{{closeMenu}}">Каталог<svg aria-hidden="true" width="26" height="26" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 8h12M9 3l5 5-5 5"></path></svg></a>
+          <a class="menu__link" href="video.html" onClick="{{closeMenu}}">Видео</a>
+          <a class="menu__link" href="faq.html" onClick="{{closeMenu}}">Вопросы</a>
+          <a class="menu__link" href="partner.html" onClick="{{closeMenu}}">Партнёрам</a>
+          <a class="menu__link" href="blog.html" onClick="{{closeMenu}}">Статьи</a>
+          <a class="menu__link" href="#top" onClick="{{closeMenu}}">Фотообои</a>
+          <a class="menu__link" href="contacts.html" onClick="{{closeMenu}}">Контакты</a>
+        </nav>
+        <div class="menu__side" style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 22px; align-items: flex-start">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <a href="tel:+998770309911" style="text-decoration: none; font-size: 30px; font-weight: 300">+998 77 030-99-11</a>
+            <a href="tel:+998909809669" style="text-decoration: none; font-size: 30px; font-weight: 300">+998 90 980-96-69</a>
+          </div>
+          <p style="margin: 0; font-size: 19px; font-weight: 700; line-height: 1.4; color: var(--c-cream)">Доставка по всему Узбекистану</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px">
+            <a class="btn btn--sand" href="#calc" onClick="{{consult}}" style="height: 52px; padding: 0 26px; font-size: 13px"><span class="btn__in">Консультация</span><span class="btn__in btn__in--hover" aria-hidden="true">Консультация</span></a>
+            <a class="btn btn--line" href="catalog.html" onClick="{{closeMenu}}" style="height: 52px; padding: 0 24px; font-size: 13px"><span class="btn__in"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v8M4.5 7L8 10.5 11.5 7M3 13.5h10"></path></svg> Скачать каталог</span><span class="btn__in btn__in--hover" aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v8M4.5 7L8 10.5 11.5 7M3 13.5h10"></path></svg> Скачать каталог</span></a>
+          </div>
+          <span style="display: flex; gap: 10px">
+            <a class="soc" href="#top" aria-label="Telegram"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M21 4L3 11l6 2.2L11 19l3-4 5 4z"></path><path d="M9 13.2L21 4"></path></svg></a>
+            <a class="soc" href="#top" aria-label="Instagram"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17" cy="7" r=".6" fill="currentColor"></circle></svg></a>
+            <a class="soc" href="#top" aria-label="YouTube"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"></rect><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"></path></svg></a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<button class="totop {{topCls}}" type="button" aria-label="Наверх" onClick="{{toTop}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 14V2M3 7l5-5 5 5"></path></svg></button>
+
+
+<div class="hdr-space" id="top" style="height: 76px; background: var(--c-surface)"></div>
+
+<section class="prt" id="partners">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a><span aria-hidden="true">/</span><span>Стать партнёром</span></nav>
+    <div class="prt__head">
+      <h1 class="prt__title" data-anim="up" data-d="1">Стать партнёром</h1>
+      <div class="prt__text" data-anim="up" data-d="2">
+        <p class="lead" style="margin: 0">[Место для текста о партнёрской программе: кому она подходит — дизайнерам, архитекторам, строительным компаниям и магазинам отделочных материалов.]</p>
+        <p style="margin: 0; color: var(--c-muted)">[Второй абзац: условия сотрудничества, скидки и бонусы, как проходит работа после заявки.]</p>
+      </div>
+    </div>
+    <div class="prt__grid">
+      <form class="pform lead-form" novalidate>
+        <h2 class="h2" style="font-size: clamp(22px, 1.9vw, 34px)">Всего несколько формальных вопросов</h2>
+        <div class="pform__row">
+          <label class="fl"><input type="text" name="name" autocomplete="name" placeholder=" "><span>ФИО</span><em class="fl__err">Укажите ФИО</em></label>
+          <label class="fl"><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder=" "><span>Номер телефона</span><em class="fl__err">Введите номер полностью</em></label>
+          <label class="fl"><input type="email" name="email" autocomplete="email" placeholder=" "><span>Email</span></label>
+          <label class="fl"><input type="text" name="city" placeholder=" "><span>В каком городе вы находитесь?</span></label>
+        </div>
+        <div class="pform__q" style="margin-top: -20px"><small>Если вы находитесь не в Ташкенте, укажите также страну.</small></div>
+        <div class="pform__q">
+          <b>Вы являетесь частным лицом или компанией?</b>
+          <div class="pchips">
+            <sc-for list="{{pKind}}" as="c" hint-placeholder-count="3">
+              <button class="pchip {{c.cls}}" type="button" aria-pressed="{{c.sel}}" onClick="{{c.pick}}">{{c.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div class="pform__q">
+          <b>Чем занимается ваша компания?</b>
+          <small>Можно выбрать несколько вариантов.</small>
+          <div class="pchips">
+            <sc-for list="{{pWork}}" as="c" hint-placeholder-count="3">
+              <button class="pchip {{c.cls}}" type="button" aria-pressed="{{c.sel}}" onClick="{{c.pick}}">{{c.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div class="pform__q">
+          <b>Какой товар вас заинтересовал?</b>
+          <div class="pchips">
+            <sc-for list="{{pGoods}}" as="c" hint-placeholder-count="3">
+              <button class="pchip {{c.cls}}" type="button" aria-pressed="{{c.sel}}" onClick="{{c.pick}}">{{c.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div class="pform__q">
+          <b>Выберите удобный способ связи</b>
+          <div class="pchips">
+            <sc-for list="{{pContact}}" as="c" hint-placeholder-count="3">
+              <button class="pchip {{c.cls}}" type="button" aria-pressed="{{c.sel}}" onClick="{{c.pick}}">{{c.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+        <label class="fl"><input type="url" name="site" placeholder=" "><span>Ссылка на сайт компании или портфолио</span></label>
+        <div class="pform__foot">
+          <button class="btn btn--dark" type="button" onClick="{{send}}"><span class="btn__in">Отправить</span><span class="btn__in btn__in--hover" aria-hidden="true">Отправить</span></button>
+          <p style="margin: 0; font-size: 14px; color: var(--c-muted); max-width: 340px">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+        </div>
+        <div class="form-ok" role="status">
+          <span class="form-ok__ic"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8.5l3.2 3.2L13 4.800"></path></svg></span>
+          <span style="font-size: 30px; font-weight: 300; line-height: 1.2">Заявка отправлена</span>
+          <span style="font-size: 18px; color: var(--c-muted)">Менеджер свяжется с вами в ближайшее время.</span>
+        </div>
+      </form>
+      <div class="prt__ph" data-anim="up" data-d="2"><img src="media/35937bc638585d98f9512c5193d1bfb7.jpg" alt="Радиусная стойка, облицованная каменным шпоном"></div>
+    </div>
+  </div>
+</section>
+
+<footer style="background: var(--c-dark-2); color: var(--c-on-dark); padding: 80px 0 0; overflow: hidden; border-top: 1px solid rgba(255,245,232,.12)">
+  <div class="wrap">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 44px; padding-bottom: 60px">
+      <div style="display: flex; flex-direction: column; gap: 18px; align-items: flex-start">
+        <a href="index.html" aria-label="Rock Stone — наверх" style="display: flex; align-items: center; gap: 12px; text-decoration: none"><img src="media/7249ad910afb80faff0b5b6081a5b073.jpg" alt="" style="height: 56px; width: auto"><img src="media/c67a9ad39a5bc7e2d66edd09ac193e4e.jpg" alt="Rock Stone" style="height: 18px; width: auto"></a>
+        <p style="margin: 0; font-size: 16px; line-height: 1.6">Каменный шпон в Ташкенте. Доставка по всему Узбекистану.</p>
+      </div>
+      <nav aria-label="Навигация" style="display: flex; flex-direction: column; gap: 12px; font-size: 17px; align-items: flex-start">
+        <span style="font-size: 13px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--c-sand); margin-bottom: 6px">Навигация</span>
+        <a class="nav-link" href="catalog.html" style="color: var(--c-cream)">Каталог</a>
+        <a class="nav-link" href="gallery.html" style="color: var(--c-cream)">Галерея</a>
+        <a class="nav-link" href="blog.html" style="color: var(--c-cream)">Статьи</a>
+        <a class="nav-link" href="faq.html" style="color: var(--c-cream)">Вопросы и ответы</a>
+        <a class="nav-link" href="video.html" style="color: var(--c-cream)">Видео</a>
+        <a class="nav-link" href="contacts.html" style="color: var(--c-cream)">Контакты</a>
+      </nav>
+      <nav aria-label="Виды камня" style="display: flex; flex-direction: column; gap: 12px; font-size: 17px; align-items: flex-start">
+        <span style="font-size: 13px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--c-sand); margin-bottom: 6px">Виды камня</span>
+        <a class="nav-link" href="catalog.html" style="color: var(--c-cream)">Каменные</a>
+        <a class="nav-link" href="catalog.html" style="color: var(--c-cream)">Прозрачные</a>
+        <a class="nav-link" href="catalog.html" style="color: var(--c-cream)">Ультратонкие</a>
+      </nav>
+      <div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+        <a class="nav-link" href="tel:+998770309911" style="color: var(--c-cream); font-weight: 700; font-size: 24px">+998 77 030-99-11</a>
+        <a class="nav-link" href="tel:+998909809669" style="color: var(--c-cream); font-weight: 700; font-size: 24px">+998 90 980-96-69</a>
+        <span style="display: flex; gap: 10px">
+            <a class="soc" href="#top" aria-label="Telegram"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M21 4L3 11l6 2.2L11 19l3-4 5 4z"></path><path d="M9 13.2L21 4"></path></svg></a>
+            <a class="soc" href="#top" aria-label="Instagram"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17" cy="7" r=".6" fill="currentColor"></circle></svg></a>
+            <a class="soc" href="#top" aria-label="YouTube"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"></rect><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"></path></svg></a>
+          </span>
+      </div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 20px; font-size: 14px; color: #A8927C; padding: 22px 0; border-top: 1px solid rgba(255,245,232,.12)"><span style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px"><span>© Rock Stone, 2026</span><a class="nav-link" href="#top" style="color: inherit">Политика конфиденциальности</a></span><span style="white-space: nowrap">Разработано в <a class="nav-link" href="#top" style="color: var(--c-cream)">WebRock</a></span></div>
+  </div>
+</footer>
+
+<div class="modal {{modalCls}}" role="dialog" aria-modal="true" aria-label="Оставить заявку">
+  <button class="modal__bg" type="button" aria-label="Закрыть" onClick="{{closeModal}}"></button>
+  <form class="modal__card lead-form" novalidate>
+    <button class="modal__x" type="button" aria-label="Закрыть" onClick="{{closeModal}}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 2l12 12M14 2L2 14"></path></svg></button>
+    <div style="display: flex; flex-direction: column; gap: 8px; padding-right: 48px">
+      <h3 style="margin: 0; font-size: 36px; font-weight: 300; line-height: 1.15">{{modalTitle}}</h3>
+      <p style="margin: 0; font-size: 18px; color: var(--c-muted)">Свяжемся с вами в ближайшее время.</p>
+    </div>
+    <sc-if value="{{hasProduct}}" hint-placeholder-val="{{false}}">
+      <div class="modal__prod">
+        <img src="{{product.img}}" alt="">
+        <span style="display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 20px; font-weight: 700">{{product.name}}</span>
+          <span style="font-size: 16px; color: var(--c-accent)">{{product.price}}</span>
+        </span>
+        <input type="hidden" name="product" value="{{product.name}}">
+      </div>
+    </sc-if>
+    <label class="fl"><input type="text" name="name" autocomplete="name" placeholder=" "><span>Имя</span><em class="fl__err">Укажите имя</em></label>
+      <label class="fl"><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder=" "><span>Телефон</span><em class="fl__err">Введите номер полностью</em></label>
+    <button class="btn btn--dark" type="button" onClick="{{send}}" style="margin-top: 8px"><span class="btn__in">Отправить заявку</span><span class="btn__in btn__in--hover" aria-hidden="true">Отправить заявку</span></button>
+    <p style="margin: 0; font-size: 14px; color: var(--c-muted)">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+      <div class="form-ok" role="status">
+        <span class="form-ok__ic"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8.5l3.2 3.2L13 4.800"></path></svg></span>
+        <span style="font-size: 30px; font-weight: 300; line-height: 1.2">Заявка отправлена</span>
+        <span style="font-size: 18px; color: var(--c-muted)">Менеджер перезвонит вам в ближайшее время.</span>
+      </div>
+  </form>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"motion":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":2600}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { pk: -1, pw: [], pg: [0], pc: [], chip: 0, open: 0, cat: 0, type: 0, shop: 0, menu: false, modal: false, product: null, stuck: false, up: false, pre: 'show', layer: 0, clip: 0, scroll: false, outer: false };
+    this.setRoot = (el) => { if (el) this.root = el; };
+  }
+  componentDidMount() {
+    this.root = this.root || document.querySelector('.rs-page');
+    const loop = () => { this.tick(); this.rafId = requestAnimationFrame(loop); };
+    // Фоновое видео: три ролика по очереди. Следующий запускается с начала и проявляется поверх текущего,
+    // текущий останавливается только после перехода — резкого обрыва нет.
+    const play = (v) => { if (!v) return; v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+    setTimeout(() => { const vs = this.root ? this.root.querySelectorAll('.vclip') : []; play(vs[0]); }, 600);
+    this.clipTimer = setInterval(() => {
+      const vs = this.root ? this.root.querySelectorAll('.vclip') : [];
+      if (vs.length < 2) return;
+      const cur = this.state.clip, next = (cur + 1) % vs.length;
+      try { vs[next].currentTime = 0; } catch (e) {}
+      play(vs[next]);
+      this.setState({ clip: next });
+      setTimeout(() => { if (this.state.clip !== cur && vs[cur]) vs[cur].pause(); }, 2300);
+    }, 7000);
+    // Маска телефона: +998 XX XXX-XX-XX. Работает для всех полей type=tel на странице
+    const fmt = (v) => { let d = v.replace(/\D/g, ''); if (d.startsWith('998')) d = d.slice(3); d = d.slice(0, 9);
+      let o = '+998'; if (d.length) o += ' ' + d.slice(0, 2); if (d.length > 2) o += ' ' + d.slice(2, 5); if (d.length > 5) o += '-' + d.slice(5, 7); if (d.length > 7) o += '-' + d.slice(7, 9); return o; };
+    this.onInput = (ev) => { const t = ev.target; if (!t || !t.closest) return; const fl = t.closest('.fl'); if (fl) fl.classList.remove('is-err'); if (t.type === 'tel') t.value = fmt(t.value); };
+    this.onFocusIn = (ev) => { const t = ev.target; if (t && t.type === 'tel' && !t.value) t.value = '+998 '; };
+    this.onFocusOut = (ev) => { const t = ev.target; if (t && t.type === 'tel' && t.value.replace(/\D/g, '') === '998') t.value = ''; };
+    if (this.root) { this.root.addEventListener('input', this.onInput); this.root.addEventListener('focusin', this.onFocusIn); this.root.addEventListener('focusout', this.onFocusOut); }
+    // Прелоадер: держим логотип не меньше 1.6 с и до загрузки страницы (но не дольше 5 с), затем «пролёт» сквозь буквы
+    const t0 = Date.now(); let opened = false;
+    const openPre = () => { if (opened) return; opened = true;
+      setTimeout(() => { this.setState({ pre: 'open' }); setTimeout(() => this.setState({ pre: 'done' }), 3200); }, Math.max(0, 2500 - (Date.now() - t0))); };
+    if (document.readyState === 'complete') openPre(); else window.addEventListener('load', openPre, { once: true });
+    setTimeout(openPre, 5000);
+    loop();
+  }
+  componentWillUnmount() {
+    cancelAnimationFrame(this.rafId);
+    clearInterval(this.clipTimer);
+  }
+  // Где сейчас окно просмотра относительно страницы.
+  // Страница может прокручиваться сама (обычный сайт) или стоять в высоком фрейме,
+  // который прокручивает внешняя оболочка (холст) — тогда берём положение фрейма снаружи.
+  view() {
+    const own = window.innerHeight < 1500 && document.documentElement.scrollHeight > window.innerHeight + 2;
+    if (own) return { v0: 0, vh: window.innerHeight, outer: false };
+    let off = 0, sc = 1, w = window, vh = window.innerHeight;
+    try {
+      while (w.frameElement && w.parent && w.parent !== w) {
+        const fe = w.frameElement, fr = fe.getBoundingClientRect();
+        const s = fr.width / (fe.offsetWidth || fr.width) || 1;
+        off = fr.top + off * s; sc *= s; w = w.parent; vh = w.innerHeight;
+      }
+    } catch (e) {}
+    return { v0: -off / sc, vh: vh / sc, outer: true };
+  }
+  tick() {
+    const root = this.root;
+    if (!root) return;
+    const motion = (this.props.motion ?? true) !== false;
+    const { v0, vh, outer } = this.view();
+    const scroll = motion && vh > 200 && vh < 1500;
+    if (scroll !== this.state.scroll || outer !== this.state.outer) this.setState({ scroll, outer });
+    const key = [Math.round(v0), Math.round(vh), Math.round(window.scrollY), scroll, outer].join('|');
+    if (key === this.lastKey && this.settled > 30) return;
+    this.settled = key === this.lastKey ? (this.settled || 0) + 1 : 0;
+    this.lastKey = key;
+    if (!scroll) return;
+    root.style.setProperty('--vh', Math.round(vh) + 'px');
+    root.style.setProperty('--v0', Math.round(v0) + 'px');
+    // Шапка и кнопка «наверх»: положение окна и направление прокрутки
+    const pos = outer ? Math.max(0, v0) : window.scrollY;
+    root.style.setProperty('--h0', Math.round(pos) + 'px');
+    const last = this.lastPos == null ? pos : this.lastPos;
+    let up = this.state.up;
+    if (pos < last - 2) up = true; else if (pos > last + 2) up = false;
+    if (pos < vh * 0.8) up = false;
+    this.lastPos = pos;
+    const stuck = pos > 40;
+    if (stuck !== this.state.stuck || up !== this.state.up) this.setState({ stuck, up });
+    if (!outer) root.style.setProperty('--hvh', Math.round(vh) + 'px');
+    root.querySelectorAll('[data-parallax]').forEach((el) => {
+      const r = el.parentElement.getBoundingClientRect();
+      const top = r.top - v0;
+      if (top + r.height < -400 || top > vh + 400) return;
+      const d = top + r.height / 2 - vh / 2;
+      el.style.setProperty('--py', (-d * parseFloat(el.dataset.parallax)).toFixed(1) + 'px');
+      if (el.dataset.rot) el.style.setProperty('--rot', (d * parseFloat(el.dataset.rot)).toFixed(2) + 'deg');
+    });
+    root.querySelectorAll('[data-parallax-x]').forEach((el) => {
+      const r = el.parentElement.getBoundingClientRect();
+      const top = r.top - v0;
+      if (top + r.height < -200 || top > vh + 200) return;
+      const d = top + r.height / 2 - vh / 2;
+      el.style.setProperty('--px', (d * parseFloat(el.dataset.parallaxX)).toFixed(1) + 'px');
+    });
+    root.querySelectorAll('[data-anim]:not(.is-in)').forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top - v0 < vh * 0.92) el.classList.add('is-in');
+    });
+    const track = root.querySelector('.types__track');
+    const pane = root.querySelector('.types__pane');
+    if (track && pane) {
+      const r = track.getBoundingClientRect();
+      const span = Math.max(1, r.height - vh);
+      const gone = Math.min(span, Math.max(0, v0 - r.top));
+      pane.style.setProperty('--pin', (outer ? gone : 0).toFixed(1) + 'px');
+      const p = gone / span;
+      const bar = root.querySelector('.types__bar');
+      if (bar) bar.style.setProperty('--tp', p.toFixed(3));
+      const idx = Math.min(2, Math.floor(p * 3));
+      if (idx !== this.state.type) this.setState({ type: idx });
+    }
+  }
+  renderVals() {
+    const motion = this.props.motion ?? true;
+    const B = (id) => 'media/' + id + '.jpg';
+    const typeData = [
+      { short: 'Каменные', title: 'Каменные', text: 'Классика: срез натурального сланца с глубокой живой фактурой. Для акцентных стен, каминных зон, изголовий и фасадов.', specs: ['Толщина 2–3 мм', 'Стены, камины, фасады', 'Матовая фактура'], cta: 'Каменные в каталоге', bg: 'media/7234c0812e1a911be756691a1c0dd006.jpg', alt: 'Зал ресторана со стенами из каменного шпона', inset: 'media/f3bb4bd712ea5c2b44a1b8f4e8d662c6.jpg', insetAlt: 'Панно из каменного шпона с подсветкой' },
+      { short: 'Прозрачные', title: 'Прозрачные', text: 'Пропускают свет: с подсветкой камень светится изнутри. Для барных стоек, панно, ниш и светильников.', specs: ['Светопропускающая основа', 'Подсветка LED', 'Стойки, панно, ниши'], cta: 'Прозрачные в каталоге', bg: 'media/bc75653fb4207fe64a40e7eca64d9265.jpg', alt: 'Стойка из прозрачного каменного шпона с подсветкой в холле', inset: 'media/1feea856423c6b86492ccecc54078432.jpg', insetAlt: 'Портал из светящегося каменного шпона' },
+      { short: 'Ультратонкие', title: 'Ультратонкие на тканевой основе', text: 'Самый гибкий формат: камень на ткани повторяет радиус колонны, арки или мебельного фасада.', specs: ['Тканевая основа', 'Гнётся по радиусу', 'Колонны, арки, мебель'], cta: 'Ультратонкие в каталоге', bg: 'media/35937bc638585d98f9512c5193d1bfb7.jpg', alt: 'Радиусная стойка, облицованная гибким каменным шпоном', inset: 'media/895fe3999341379d7eb7c38fc8c61b55.jpg', insetAlt: 'Колонна, обёрнутая каменным шпоном' }
+    ];
+    const types = typeData.map((t, i) => ({ ...t, n: '0' + (i + 1), cls: this.state.type === i ? 'is-active' : '', dot: this.state.type === i ? 'is-on' : '' }));
+    const catalog = [
+      { label: 'Каменные', gen: 'каменные', note: 'Каменные — самая большая коллекция: от светлого песчаника до графитового сланца.', items: [['Ocean black', '340 200 сум', 'f96491d857051be423a54cdcebb3bf80'], ['Silver galaxy', '340 000 сум', '9949e4bd83d917a95a9e54aad7866e60'], ['Autumn rustic', '340 000 сум', '6b7d55444c5f88c1813fede18018d15d'], ['California gold', '340 000 сум', '486cf314ea9768d352431ed3ae78022f']] },
+      { label: 'Прозрачные', gen: 'прозрачные', note: 'Прозрачные листы раскрываются с подсветкой — посмотрите, как они светятся.', items: [['Magic onix', '365 000 сум', 'f1346691a47fb08d84d0faef76f5f306'], ['Rainbow', '450 000 сум', '34b2e25cee41b89608df9946be2d361b'], ['Burning Forest', '340 000 сум', '18758e2f0dd8f5788140b79c07575755'], ['Autumn cream', '340 000 сум', '6287109591d2887b5dfdf625b31a4b1a']] },
+      { label: 'Ультратонкие', gen: 'ультратонкие', note: 'Ультратонкие на тканевой основе — для колонн, арок и мебели сложной формы.', items: [['Artic White', '365 000 сум', '15c8948db2726c4e61e8a09b594e0d2c'], ['Platinum Grey', '546 000 сум', '14fbf8a34180c7f70e8288f46039b622'], ['Cosmos', '546 000 сум', 'ad1762fcce5c9f5357063519f9c7f121'], ['Pearl Green', '546 000 сум', '6be51a84ff03a27f3f975caf5fe168f9']] }
+    ];
+    const cat = this.state.cat;
+    const tabs = catalog.map((c, i) => ({ label: c.label, cls: cat === i ? 'is-on' : '', sel: cat === i ? 'true' : 'false', pick: () => this.setState({ cat: i }) }));
+    const prods = catalog[cat].items.map((p) => ({ name: p[0], price: 'от ' + p[1], img: B(p[2]), alt: 'Каменный шпон ' + p[0], cls: 'prod--c' + cat, order: (e) => openModal(e, { name: p[0], price: 'от ' + p[1], img: B(p[2]) }) }));
+    const chips = ['Интерьер', 'Фасад', 'Мебель', 'Декор', 'Другое'].map((label, i) => {
+      const on = this.state.chip === i;
+      return { label, bg: on ? '#3B2C23' : 'transparent', fg: on ? '#FFF5E8' : '#2E221B', bd: on ? '#3B2C23' : '#8F6C44', pick: () => this.setState({ chip: i }) };
+    });
+    const faqData = [
+      { q: 'Где выбрать и купить каменный шпон в Ташкенте?', a: 'В наших шоурумах представлены все текстуры в полном размере: можно выбрать камень, посмотреть примеры раскладки на стене и получить консультацию.' },
+      { q: 'Что такое каменный шпон?', a: '[Ответ из текущего раздела FAQ]' },
+      { q: 'Подходит ли он для фасадов в Узбекистане?', a: '[Ответ из текущего раздела FAQ]' },
+      { q: 'Насколько легко его монтировать?', a: '[Ответ из текущего раздела FAQ]' },
+      { q: 'Есть ли доставка?', a: '[Ответ из текущего раздела FAQ]' },
+      { q: 'Как ухаживать за каменным шпоном?', a: '[Ответ из текущего раздела FAQ]' }
+    ];
+    const faq = faqData.map((f, i) => {
+      const open = this.state.open === i;
+      return { q: f.q, a: f.a, open, bodyCls: open ? 'is-open' : '', cls: open ? 'faq__icon--open' : '', toggle: () => this.setState({ open: open ? -1 : i }) };
+    });
+    const uses = [
+      { n: '01', title: 'Спальни и гостиные', text: 'Акцентная стена или изголовье с мягкой подсветкой.', img: B('23bf0d58392516808375ab15323b1aaf'), alt: 'Изголовье кровати из каменного шпона' },
+      { n: '02', title: 'Камины и лестницы', text: 'Порталы, колонны и лестничные холлы без тяжёлой кладки.', img: B('fae405a16c5a8bf8b79a8f09b2477a50'), alt: 'Лестница вдоль стены из каменного шпона' },
+      { n: '03', title: 'Мебель и стойки', text: 'Барные стойки, ресепшн, фасады кухонь и шкафов.', img: B('4fe587ff971872086a153d0650e24705'), alt: 'Барная стойка с отделкой из каменного шпона' },
+      { n: '04', title: 'Фасады', text: 'Облицовка домов и коммерческих зданий без нагрузки на стены.', img: B('67116b8c3febbe53b918a49aaf8efdc4'), alt: 'Современный фасад, облицованный каменным шпоном' }
+    ];
+    const G = (id, cls, area, alt, pos) => ({ img: 'media/' + id + '.jpg', cls, area, alt, pos: pos || '50% 50%' });
+    const gallery = [
+      G('90d46f763a08680f1291b0d1ef4628f6', 'is-big', '1 / 1 / 3 / 3', 'Зал с подсвеченными панелями из каменного шпона'),
+      G('c559ef077aa872bb79e995d272ad2dc7', 'is-tall', '1 / 3 / 3 / 4', 'Стойка ресепшн из прозрачного каменного шпона'),
+      G('75bf500831afcaebd5422a4a51d1935f', 'is-tall', '1 / 4 / 3 / 5', 'Столовая с радиусной стеной из каменного шпона'),
+      G('643e69dfdb4cae580218182f0b27317e', 'is-wide', '3 / 2 / 4 / 4', 'Лаунж-зона со стеной из каменного шпона'),
+      G('b773123247702c0065e5f2bf3f752201', 'is-tall', '3 / 1 / 5 / 2', 'Коридор со стенами из каменного шпона'),
+      G('76678426267ed308edb109cbed74ac9c', 'is-tall', '3 / 4 / 5 / 5', 'Столовая с панно из светлого каменного шпона'),
+      G('733610785fc7b3cbd71e0d9ca55ac0e0', 'is-tall', '4 / 2 / 6 / 3', 'Спальня с изголовьем из тёмного каменного шпона'),
+      G('49765c755d2e636132ad3a02692f7fb9', 'is-tall', '4 / 3 / 6 / 4', 'Лестничный холл с подсвеченными панелями из каменного шпона'),
+      G('b0855458ac918a1528ebbdd813f8c246', '', '5 / 1 / 6 / 2', 'Шкаф с фасадами из каменного шпона'),
+      G('0ac6ec2cb5ccbd5a8c39d331fbd8f3a3', '', '5 / 4 / 6 / 5', 'Входная дверь, облицованная каменным шпоном'),
+      G('35937bc638585d98f9512c5193d1bfb7', 'is-wide', '6 / 1 / 7 / 3', 'Радиусная стойка, облицованная каменным шпоном'),
+      G('7234c0812e1a911be756691a1c0dd006', 'is-wide', '6 / 3 / 7 / 5', 'Зал ресторана со стенами из каменного шпона'),
+      G('1feea856423c6b86492ccecc54078432', 'is-tall', '7 / 1 / 9 / 2', 'Портал из прозрачного каменного шпона с подсветкой'),
+      G('bc75653fb4207fe64a40e7eca64d9265', 'is-wide', '7 / 2 / 8 / 4', 'Стойка ресепшн из каменного шпона с подсветкой'),
+      G('895fe3999341379d7eb7c38fc8c61b55', 'is-tall', '7 / 4 / 9 / 5', 'Колонна, облицованная прозрачным каменным шпоном'),
+      G('5836ea2213f363c1dccc900e758403e6', 'is-wide', '8 / 2 / 9 / 4', 'Панно из каменного шпона с подсветкой')
+    ];
+    const benefits = [
+      { n: '01', t: 'Натуральный камень', d: 'Срез настоящей породы — рисунок каждого листа уникален.' },
+      { n: '02', t: 'Тонкий и лёгкий', d: 'Несколько миллиметров толщины: не нагружает стены и мебель.' },
+      { n: '03', t: 'Простой монтаж', d: 'Клеится на любую ровную поверхность, можно своими силами.' },
+      { n: '04', t: 'Гнётся', d: 'Повторяет радиус колонн, арок и мебельных фасадов.' },
+      { n: '05', t: 'Износостойкий', d: 'Устойчив к повреждениям и годами сохраняет вид.' },
+      { n: '06', t: 'Безопасный', d: 'Экологичный материал для жилых и общественных пространств.' }
+    ];
+    const layerIdx = this.state.layer;
+    const layers = [
+      { n: '01', t: 'Натуральный камень', d: 'лицевой слой', text: 'Тонкий срез настоящей горной породы. Он даёт фактуру и рисунок, которые не повторяются ни на одном листе.' },
+      { n: '02', t: 'Полимерная смола', d: 'связующий слой', text: 'Скрепляет камень с основой и не даёт ему крошиться при изгибе и резке.' },
+      { n: '03', t: 'Стекловолокно', d: 'армирующая сетка', text: 'Держит форму листа: делает его прочным на разрыв и при этом гибким.' },
+      { n: '04', t: 'Полимерная смола', d: 'обратная сторона', text: 'Закрывает волокно и даёт ровную поверхность под клей.' }
+    ].map((l, i) => ({ ...l, cls: layerIdx === i ? 'is-on' : '', sel: layerIdx === i ? 'true' : 'false', pick: () => { if (this.state.layer !== i) this.setState({ layer: i }); } }));
+    const fanEdge = ['#3A3937', '#14100F', '#B9B5A9', '#0B0908'];
+    const fan = [0, 1, 2, 3].map((i) => {
+      let rot = -9 * i;
+      if (i > layerIdx) rot -= 4;
+      if (i === layerIdx) rot += i === 0 ? 4 : -3;
+      return { cls: layers[i].cls, rot: rot.toFixed(1), pick: layers[i].pick, edge: fanEdge[i] };
+    });
+    const steps = [
+      { n: '01', t: 'Заявка или визит', d: 'Оставьте заявку, напишите в Telegram или приходите в шоурум.', img: 'media/a9e2e52b740fa1169cb0df9606ac5209.jpg', alt: 'Спальня с панелями из каменного шпона' },
+      { n: '02', t: 'Подбор текстуры', d: 'Покажем образцы и примеры раскладки под ваш интерьер.', img: 'media/f3bb4bd712ea5c2b44a1b8f4e8d662c6.jpg', alt: 'Стена с панно из каменного шпона и подсветкой' },
+      { n: '03', t: 'Расчёт за день', d: 'Посчитаем количество листов и стоимость в течение дня.', img: 'media/b000f8d21830581d0105d18abf562284.jpg', alt: 'Гостиная со стеной из светлого каменного шпона' },
+      { n: '04', t: 'Доставка', d: 'По Ташкенту и всему Узбекистану. [Монтаж — уточнить]', img: 'media/cbaa65117a469d79bd6382d2bc402dfd.jpg', alt: 'Светильник из прозрачного каменного шпона' }
+    ];
+    const compare = [
+      { k: 'Натуральная порода', a: 'Да', b: 'Да', c: 'Нет' },
+      { k: 'Нагрузка на стену', a: 'Минимальная', b: 'Высокая', c: 'Средняя' },
+      { k: 'Монтаж', a: 'На клей', b: 'Раствор, мастер', c: 'Клей или раствор' },
+      { k: 'Гнётся по радиусу', a: 'Да', b: 'Нет', c: 'Нет' },
+      { k: 'Подсветка насквозь', a: 'Да, прозрачные', b: 'Нет', c: 'Нет' }
+    ];
+    const reviews = [
+      { i: 'А', place: 'ТЦ Chuqursoy' }, { i: 'Д', place: 'СГ Pavilion' }, { i: 'Н', place: 'ТЦ Chuqursoy' },
+      { i: 'Ш', place: 'Офис-склад' }, { i: 'М', place: 'СГ Pavilion' }, { i: 'Ж', place: 'ТЦ Chuqursoy' }
+    ];
+    const shopData = [
+      { name: 'ТЦ Chuqursoy', addr: 'ул. Уста Ширин, 125/16, маг. 3-114', x: 33.78, y: 27.34, ll: '41.355696,69.244746' },
+      { name: 'СГ Pavilion', addr: 'ул. Тимура Малика, 3А, маг. 152, 154', x: 63.38, y: 28.28, ll: '41.353837,69.34878' },
+      { name: 'Офис-склад', addr: 'Яккасарайский р-н, ул. Кушбеги, 6 блок, 3 этаж', x: 35.29, y: 68.22, ll: '41.274721,69.250053' }
+    ];
+    const shopIdx = this.state.shop;
+    const shops = shopData.map((sh, i) => ({ ...sh, route: 'https://yandex.uz/maps/?rtext=~' + sh.ll + '&rtt=auto', n: i + 1, cls: shopIdx === i ? 'is-on' : '', sel: shopIdx === i ? 'true' : 'false', pick: () => this.setState({ shop: i }) }));
+    const articles = [
+      { tag: 'Монтаж', date: '12 ноября 2026', t: 'Как клеить каменный шпон: пошагово', img: B('a9e2e52b740fa1169cb0df9606ac5209') },
+      { tag: 'Идеи', date: '28 октября 2026', t: 'Каменный шпон в спальне: 7 приёмов', img: B('b000f8d21830581d0105d18abf562284') },
+      { tag: 'Выбор', date: '9 октября 2026', t: 'Прозрачный шпон и подсветка: что учесть', img: B('cbaa65117a469d79bd6382d2bc402dfd') }
+    ];
+    const cmp = [
+      { name: 'Каменный шпон', top: true, cls: 'cmp__card--top', rows: [['Натуральный камень', 'Да', 100], ['Лёгкость', 'Почти не нагружает стену', 100], ['Простота монтажа', 'На клей', 95], ['Гибкость', 'Гнётся по радиусу', 100], ['Подсветка насквозь', 'Да, прозрачные', 100]] },
+      { name: 'Каменная плитка', top: false, cls: '', rows: [['Натуральный камень', 'Да', 100], ['Лёгкость', 'Тяжёлая', 18], ['Простота монтажа', 'Раствор, нужен мастер', 35], ['Гибкость', 'Не гнётся', 0], ['Подсветка насквозь', 'Нет', 0]] },
+      { name: 'Искусственный камень', top: false, cls: '', rows: [['Натуральный камень', 'Нет', 0], ['Лёгкость', 'Средняя нагрузка', 55], ['Простота монтажа', 'Клей или раствор', 60], ['Гибкость', 'Не гнётся', 0], ['Подсветка насквозь', 'Нет', 0]] }
+    ].map((c) => ({ ...c, rows: c.rows.map((r) => ({ k: r[0], v: r[1], w: r[2] })) }));
+    const openModal = (e, product) => {
+      if (e && e.preventDefault) e.preventDefault();
+      const mf = this.root && this.root.querySelector('.modal__card');
+      if (mf) { mf.classList.remove('is-sent'); mf.querySelectorAll('.fl.is-err').forEach((el) => el.classList.remove('is-err')); }
+      const root = this.root;
+      // На холсте без прокрутки показываем попап рядом с кнопкой, а не в начале страницы
+      if (root && !this.state.scroll && e && e.currentTarget) {
+        const r = e.currentTarget.getBoundingClientRect();
+        root.style.setProperty('--v0', Math.max(0, Math.round(r.top + window.scrollY - 520)) + 'px');
+      }
+      this.setState({ modal: true, product: product && product.name ? product : null });
+    };
+    // ===== Стать партнёром: варианты ответов (поля — как в форме на старом сайте) =====
+    const one = (key, labels) => labels.map((label, i) => ({ label, cls: this.state[key] === i ? 'is-on' : '', sel: this.state[key] === i ? 'true' : 'false', pick: () => this.setState({ [key]: this.state[key] === i ? -1 : i }) }));
+    const many = (key, labels) => labels.map((label, i) => { const on = this.state[key].includes(i); return { label, cls: on ? 'is-on' : '', sel: on ? 'true' : 'false', pick: () => this.setState({ [key]: on ? this.state[key].filter((x) => x !== i) : this.state[key].concat(i) }) }; });
+    const pKind = one('pk', ['Частное лицо', 'Компания', 'Другое']);
+    const pWork = many('pw', ['Продажа отделочных материалов', 'Строительство', 'Дизайн интерьера', 'Архитектура', 'Другое']);
+    const pGoods = many('pg', ['Каменный шпон', 'Фотообои', 'Натяжные потолки и комплектующие']);
+    const pContact = many('pc', ['Телефонный звонок', 'Телеграм']);
+    const rootCls = (this.state.scroll && motion ? "is-scroll" : "") + (this.state.outer ? " is-pinjs" : "") + (motion ? "" : " no-motion");
+    return {
+      pKind, pWork, pGoods, pContact,
+      rootCls, setRoot: this.setRoot, types, tabs, prods, chips, faq, uses, gallery, benefits, layers, steps, compare, reviews, shops, articles,
+      reviewTracks: [{ items: reviews }, { items: reviews }],
+      clip0: this.state.clip === 0 ? 'is-on' : '', clip1: this.state.clip === 1 ? 'is-on' : '', clip2: this.state.clip === 2 ? 'is-on' : '',
+      fan0: fan[0], fan1: fan[1], fan2: fan[2], fan3: fan[3], cmp, openModal, closeModal: () => { this.setState({ modal: false }); setTimeout(() => { const f = this.root && this.root.querySelector('.modal__card'); if (f) { f.querySelectorAll('.fl.is-err').forEach((el) => el.classList.remove('is-err')); if (f.classList.contains('is-sent')) { f.classList.remove('is-sent'); f.querySelectorAll('input[name="name"],input[name="phone"]').forEach((i) => { i.value = ''; }); } } }, 500); }, modalCls: this.state.modal ? 'is-open' : '', hasProduct: !!this.state.product, product: this.state.product || { name: '', price: '', img: '' }, modalTitle: this.state.product ? 'Заявка на товар' : 'Оставить заявку',
+      mapX: shopData[shopIdx].x, mapY: shopData[shopIdx].y, yes: true,
+      send: (e) => {
+        // Макет: данные никуда не уходят, показываем только проверку и экран успеха
+        const form = e.currentTarget.closest('form'); if (!form) return;
+        const name = form.querySelector('input[name="name"]'), tel = form.querySelector('input[name="phone"]');
+        const okN = name.value.trim().length >= 2, okT = tel.value.replace(/\D/g, '').length === 12;
+        name.closest('.fl').classList.toggle('is-err', !okN); tel.closest('.fl').classList.toggle('is-err', !okT);
+        if (!okN) name.focus(); else if (!okT) tel.focus(); else form.classList.add('is-sent');
+      },
+      consult: (e) => { if (this.state.menu) this.setState({ menu: false }); openModal(e); }, preCls: this.state.pre === 'open' ? 'is-open' : this.state.pre === 'done' ? 'is-done' : '', hdrCls: 'is-stuck', topCls: this.state.up && !this.state.menu && !this.state.modal ? 'is-on' : '',
+      toTop: () => { try { window.scrollTo({ top: 0, behavior: 'smooth' }); if (this.root) this.root.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} },
+      menuCls: this.state.menu ? 'is-open' : '', openMenu: () => this.setState({ menu: true }), closeMenu: () => this.setState({ menu: false }),
+      catNote: catalog[cat].note, catCta: 'Все ' + catalog[cat].gen + ' в каталоге', stars: [1, 2, 3, 4, 5]
+    };
+  }
+}
+</script>
+</body>
+</html>

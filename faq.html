@@ -1,0 +1,1226 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rock Stone — вопросы и ответы</title>
+<meta name="robots" content="noindex, nofollow">
+<script src="./support.js?v=mx31vpun"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Tenor+Sans&display=swap">
+<style>
+@font-face{font-family:"Phenomena";src:url("media/e694710b376ec9d4e8cb4f78016285fb.jpg") format("opentype");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Phenomena";src:url("media/834395705d03ff9f6de7b9d0241884dc.jpg") format("opentype");font-weight:400 500;font-style:normal;font-display:swap}
+@font-face{font-family:"Phenomena";src:url("media/847a8f0db2eae4ca33ddc3b175d87aba.jpg") format("opentype");font-weight:600 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Phenomena";src:url("media/9675ca59c618f5479c0f4e526b98355a.jpg") format("opentype");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"Phenomena";src:url("media/a9dc87c2e1c485feacbd194217dc2900.jpg") format("opentype");font-weight:900;font-style:normal;font-display:swap}
+/* ===== ТОКЕНЫ (палитра брендбука) ===== */
+:root{
+  --c-cream:#FFF5E8; --c-sand:#BB925A; --c-bronze:#8F6C44; --c-accent:#7B5126; --c-dark:#3B2C23; --c-dark-2:#241A14;
+  --c-ink:#2E221B; --c-muted:#6E5A4A; --c-bg:#FFF5E8; --c-surface:#FFFFFF; --c-line:#E6D5BE;
+  --c-on-dark:#E9DCCB; --c-on-dark-2:#C9B59E;
+  --ease:cubic-bezier(.2,.7,.2,1); --dur:.5s; --vh:860px;
+}
+body{margin:0;background:var(--c-bg)}
+a{color:inherit}a:hover{color:var(--c-accent)}
+.rs-page{font-family:"Phenomena",system-ui,sans-serif;color:var(--c-ink);background:var(--c-bg);overflow-x:clip;font-size:18px;line-height:1.5}
+/* Широкий вариант: контейнер до 1600px (вместе с полями по 48px) */
+.wrap{width:100%;max-width:1600px;margin:0 auto;padding:0 48px;box-sizing:border-box}
+.sec{padding:clamp(72px,10vw,160px) 0}
+.kicker{display:inline-flex;align-items:center;gap:14px;font-size:13px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--c-accent)}
+.kicker::before{content:"";width:44px;height:1px;background:currentColor}
+.kicker--light{color:var(--c-sand)}
+.h2{text-wrap:balance;margin:0;font-weight:300;font-size:clamp(38px,4.8vw,72px);line-height:1.14;padding-bottom:.06em}
+.h-display{margin:0;font-weight:300;font-size:clamp(46px,7vw,112px);line-height:1.1;padding-bottom:.06em}
+.lead{margin:0;font-size:clamp(18px,1.5vw,22px);line-height:1.55;color:var(--c-muted)}
+
+/* ===== КНОПКИ ===== */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;height:60px;padding:0 34px;border-radius:999px;font-family:inherit;font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;box-sizing:border-box}
+/* Ховер: обычное содержимое уезжает вверх, снизу выезжает закрашенная копия кнопки с текстом и иконкой */
+.btn__in{display:inline-flex;align-items:center;justify-content:center;gap:14px;white-space:nowrap;transition:transform .55s var(--ease)}
+.btn__in--hover{position:absolute;inset:0;border-radius:inherit;transform:translateY(101%)}
+.btn:hover>.btn__in:first-child{transform:translateY(-260%)}
+.btn:hover>.btn__in--hover{transform:none}
+.btn--sand{background:var(--c-sand);color:var(--c-dark-2)}.btn--sand:hover{color:var(--c-dark-2)}
+.btn--sand>.btn__in--hover{background:var(--c-cream);color:var(--c-dark-2)}
+.btn--line{background:transparent;color:var(--c-cream);box-shadow:inset 0 0 0 1px rgba(255,245,232,.6)}.btn--line:hover{color:var(--c-cream)}
+.btn--line>.btn__in--hover{background:var(--c-sand);color:var(--c-dark-2)}
+.btn--dark{background:var(--c-dark);color:var(--c-cream)}.btn--dark:hover{color:var(--c-cream)}
+.btn--dark>.btn__in--hover{background:var(--c-accent);color:#fff}
+.link{position:relative;text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;display:inline-flex;gap:10px;align-items:center;padding-bottom:6px}
+.link::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:currentColor;transform-origin:right;transition:transform var(--dur) var(--ease)}
+.link:hover::after{transform:scaleX(0)}
+.nav-link{position:relative;text-decoration:none}
+.nav-link::after{content:"";position:absolute;left:0;bottom:-6px;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform var(--dur) var(--ease)}
+.nav-link:hover::after{transform:scaleX(1);transform-origin:left}
+
+/* ===== ПАРАЛЛАКС =====
+   data-parallax="0.1"   — вертикальный сдвиг (скорость), считается от центра родителя
+   data-parallax-x="0.3" — горизонтальный сдвиг строки
+   data-rot="0.03"       — поворот по скроллу
+   Значения приходят в CSS-переменные --py / --px / --rot из скрипта. */
+.px{position:relative;overflow:hidden}
+.px__img{position:absolute;left:0;top:-15%;width:100%;height:130%;object-fit:cover;transform:translate3d(0,var(--py,0px),0);will-change:transform}
+.px-move{transform:translate3d(var(--px,0px),var(--py,0px),0) rotate(var(--rot,0deg));will-change:transform}
+.px-x{transform:translate3d(var(--px,0px),0,0);will-change:transform}
+.shade{position:absolute;inset:0;pointer-events:none}
+
+/* ===== ПОЯВЛЕНИЕ ПРИ ПРОКРУТКЕ (включается классом .is-scroll) ===== */
+.is-scroll [data-anim]{opacity:0;transition:opacity 1s var(--ease),transform 1.1s var(--ease),clip-path 1.2s var(--ease),filter 1s var(--ease)}
+.is-scroll [data-anim="up"]{transform:translateY(48px)}
+.is-scroll [data-anim="zoom"]{transform:scale(1.08)}
+.is-scroll [data-anim="wipe"]{opacity:1;clip-path:inset(0 0 100% 0)}
+/* Разные появления: заголовки проявляются из размытия, блоки выезжают сбоку, раскрываются шторкой,
+   откидываются в перспективе; плитки галереи открываются по очереди с трёх разных сторон */
+/* Заголовки: чёткий текст поднимается из-за невидимой линии (маска снизу вверх), без размытия */
+.is-scroll [data-anim="title"]{opacity:1;transform:translateY(.55em);clip-path:inset(0 -.1em 100% -.1em);transition-duration:.6s,1.1s,1.1s,1s}
+.is-scroll [data-anim="title"].is-in{clip-path:inset(-.35em -.1em -.35em -.1em)}
+.is-scroll [data-anim="left"]{transform:translateX(-90px)}
+.is-scroll [data-anim="right"]{transform:translateX(90px)}
+.is-scroll [data-anim="scale"]{transform:translateY(60px) scale(.9)}
+.is-scroll [data-anim="flip"]{transform:perspective(1200px) rotateX(-22deg) translateY(70px);transform-origin:50% 0}
+.is-scroll [data-anim="curtain"]{opacity:1;clip-path:inset(0 100% 0 0);transition-duration:1s,1.1s,1.5s,1s}
+.is-scroll [data-anim="wipe-up"]{opacity:1;clip-path:inset(100% 0 0 0)}
+.is-scroll [data-anim="tile"]{opacity:1;clip-path:inset(0 0 100% 0);transition-duration:1s,1.1s,1.3s,1s}
+.is-scroll [data-anim="tile"]:nth-child(3n+2){clip-path:inset(0 100% 0 0)}
+.is-scroll [data-anim="tile"]:nth-child(3n){clip-path:inset(100% 0 0 0)}
+.is-scroll [data-anim="tile"] img{transform:scale(1.25)}
+.is-scroll [data-anim="tile"].is-in img{transform:scale(1);transition:transform 1.8s var(--ease)}
+.is-scroll [data-anim="tile"].is-in:hover img{transform:scale(1.07)}
+.is-scroll [data-anim].is-in{opacity:1;transform:none;filter:none}
+.is-scroll [data-anim="curtain"].is-in,.is-scroll [data-anim="wipe-up"].is-in,.is-scroll [data-anim="tile"].is-in{clip-path:inset(0 0 0 0)}
+/* Очерёдность внутри групп */
+.is-scroll .steps>.step:nth-child(2),.is-scroll .grid3>.art:nth-child(2),.is-scroll .gal>.gal__item:nth-child(3n+2){transition-delay:.14s}
+.is-scroll .steps>.step:nth-child(3),.is-scroll .grid3>.art:nth-child(3),.is-scroll .gal>.gal__item:nth-child(3n){transition-delay:.28s}
+.is-scroll .steps>.step:nth-child(4){transition-delay:.42s}
+.is-scroll [data-anim="wipe"].is-in{clip-path:inset(0 0 0 0)}
+.is-scroll [data-d="1"]{transition-delay:.12s}.is-scroll [data-d="2"]{transition-delay:.24s}.is-scroll [data-d="3"]{transition-delay:.36s}
+
+/* ===== HERO ===== */
+.hero{position:relative;min-height:var(--hvh,860px);color:var(--c-cream);display:flex;flex-direction:column;background:var(--c-dark-2)}
+.hero__img{transform:translate3d(0,var(--py,0px),0) scaleX(-1)}
+.hero__scroll{width:1px;height:72px;background:rgba(255,245,232,.3);position:relative;overflow:hidden}
+.hero__scroll::after{content:"";position:absolute;left:0;top:0;width:100%;height:40%;background:var(--c-sand);animation:drip 2.2s var(--ease) infinite}
+@keyframes drip{0%{transform:translateY(-100%)}100%{transform:translateY(260%)}}
+.crystal{filter:drop-shadow(0 40px 50px rgba(0,0,0,.5))}
+.float{animation:float 8s ease-in-out infinite}
+@keyframes float{50%{translate:0 -18px}}
+
+/* ===== СЦЕНА «ТИПЫ ШПОНА»: в обычном виде три экрана подряд, при прокрутке — один закреплённый экран со сменой ===== */
+.types{background:var(--c-dark-2);color:var(--c-cream)}
+.types__panel{position:relative;min-height:780px;display:flex;align-items:flex-end;overflow:hidden}
+.types__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.types__content{position:relative;z-index:2;width:100%}
+.types__inset{position:absolute;z-index:2;right:8%;top:max(10%,96px);height:min(64%,720px);width:auto;max-width:34vw;aspect-ratio:3/4;object-fit:cover;border-radius:4px;box-shadow:0 50px 90px -30px rgba(0,0,0,.75);border:1px solid rgba(255,245,232,.25)}
+.types__nav{display:none}
+.is-scroll .types__track{height:1800px}
+.is-pinjs .types__pane{position:relative!important;transform:translate3d(0,var(--pin,0px),0);will-change:transform}
+.is-scroll .types__pane{position:sticky;top:0;height:var(--vh);overflow:hidden}
+.is-scroll .types__panel{position:absolute;inset:0;min-height:0;opacity:0;pointer-events:none;transition:opacity 1s var(--ease)}
+.is-scroll .types__panel.is-active{opacity:1;pointer-events:auto}
+.is-scroll .types__bg{transform:scale(1.14);transition:transform 2.4s var(--ease)}
+.is-scroll .is-active .types__bg{transform:scale(1)}
+.is-scroll .types__text>*{opacity:0;transform:translateY(46px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.is-scroll .is-active .types__text>*{opacity:1;transform:none}
+.is-scroll .is-active .types__text>*:nth-child(2){transition-delay:.12s}
+.is-scroll .is-active .types__text>*:nth-child(3){transition-delay:.22s}
+.is-scroll .is-active .types__text>*:nth-child(4){transition-delay:.32s}
+.is-scroll .is-active .types__text>*:nth-child(5){transition-delay:.42s}
+.is-scroll .types__inset{opacity:0;transform:translate(80px,40px) rotate(6deg);transition:opacity 1s var(--ease) .2s,transform 1.3s var(--ease) .2s}
+.is-scroll .is-active .types__inset{opacity:1;transform:rotate(2deg)}
+.is-scroll .types__nav{display:flex;position:absolute;z-index:3;right:48px;bottom:56px;flex-direction:column;gap:14px;align-items:flex-end}
+.types__dot{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,245,232,.5);display:flex;align-items:center;gap:14px;transition:color var(--dur) var(--ease)}
+.types__dot::after{content:"";width:28px;height:1px;background:currentColor;transition:width var(--dur) var(--ease)}
+.types__dot.is-on{color:var(--c-sand)}.types__dot.is-on::after{width:72px}
+.types__bar{position:absolute;z-index:3;left:0;bottom:0;height:3px;width:100%;background:rgba(255,245,232,.14);display:none}
+.is-scroll .types__bar{display:block}
+.types__bar span{display:block;height:100%;background:var(--c-sand);transform-origin:left;transform:scaleX(var(--tp,0))}
+
+/* ===== КАТАЛОГ С ВКЛАДКАМИ ===== */
+.tab{position:relative;background:transparent;border:0;font-family:inherit;cursor:pointer;padding:18px 4px;font-size:clamp(20px,2.2vw,30px);font-weight:300;color:var(--c-on-dark-2);transition:color var(--dur) var(--ease);text-align:left}
+.tab::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--c-sand);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.tab:hover{color:var(--c-cream)}
+.tab.is-on{color:var(--c-cream);font-weight:700}.tab.is-on::after{transform:scaleX(1)}
+.prods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.prod{text-decoration:none;color:var(--c-cream);display:flex;flex-direction:column;gap:16px}
+.prod:hover{color:var(--c-cream)}
+.prod__frame{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:#1b130e}
+.prod__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.prod:hover .prod__img{transform:scale(1.1) rotate(1.5deg)}
+.prod__link{position:absolute;inset:0;display:block}
+/* Две кнопки на карточке: подробнее и заявка на этот товар. На сенсорных экранах видны всегда */
+.prod__acts{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;transform:translateY(80px);transition:transform var(--dur) var(--ease)}
+.prod:hover .prod__acts,.prod:focus-within .prod__acts{transform:none}
+.prod__cta{flex:1 1 0;min-width:0;height:48px;padding:0 8px;font-size:13px;background:var(--c-cream);color:var(--c-dark-2)}
+.prod__cta:hover{color:var(--c-dark-2)}
+.prod__cta>.btn__in--hover{background:var(--c-dark);color:var(--c-cream)}
+.prod__cta--order{background:var(--c-sand)}
+.prod__cta--order>.btn__in--hover{background:var(--c-accent);color:#fff}
+@media (hover:none){.prod__acts{transform:none}}
+.modal__prod{display:flex;align-items:center;gap:14px;padding:10px;border:1px solid var(--c-line);border-radius:4px;background:#fff}
+.modal__prod img{width:56px;height:56px;object-fit:cover;border-radius:3px;flex:none}
+.prod--c0{animation:rise0 .8s var(--ease) both}.prod--c1{animation:rise1 .8s var(--ease) both}.prod--c2{animation:rise2 .8s var(--ease) both}
+.prod:nth-child(2){animation-delay:.08s}.prod:nth-child(3){animation-delay:.16s}.prod:nth-child(4){animation-delay:.24s}
+@keyframes rise0{from{opacity:0;transform:translateY(36px)}}
+@keyframes rise1{from{opacity:0;transform:translateY(36px)}}
+@keyframes rise2{from{opacity:0;transform:translateY(36px)}}
+
+/* ===== ПРИМЕНЕНИЕ: панели раскрываются ===== */
+.acc{display:flex;gap:10px;height:640px}
+.acc__item{position:relative;flex:1;min-width:0;overflow:hidden;border-radius:4px;display:flex;align-items:flex-end;padding:32px;color:var(--c-cream);text-decoration:none;transition:flex .9s var(--ease)}
+.acc__item:hover{flex:2.8;color:var(--c-cream)}
+.acc__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.acc__item:hover .acc__img{transform:scale(1.06)}
+/* Текст карточки не перестраивается при раскрытии: у него постоянная ширина, место под описание
+   зарезервировано заранее, а появление сделано сдвигом и прозрачностью — без пересчёта строк */
+.acc__txt{position:relative;display:block;width:360px;flex:none;transform:translateY(66px);transition:transform .9s var(--ease)}
+.acc__item:hover .acc__txt{transform:none}
+.acc__title{display:block;width:clamp(150px,13vw,200px);font-size:clamp(24px,2.2vw,32px);font-weight:300;line-height:1.2}
+.acc__desc{display:block;height:66px;box-sizing:border-box;padding-top:12px;font-size:17px;line-height:1.5;color:var(--c-on-dark);opacity:0;transition:opacity .6s var(--ease)}
+.acc__item:hover .acc__desc{opacity:1;transition-delay:.2s}
+
+
+/* ===== ШАПКА: прилипает к верху окна. Над первым экраном прозрачная со светлым логотипом,
+   после начала прокрутки — светлая плашка с тёмным логотипом ===== */
+.hdr{position:fixed;left:0;top:0;width:100%;z-index:50;color:var(--c-cream);transition:background .45s var(--ease),box-shadow .45s var(--ease),color .45s var(--ease)}
+.is-pinjs .hdr{position:absolute;top:var(--h0,0px)}
+.is-pinjs .menu{position:absolute;top:var(--h0,0px);height:var(--vh,860px)}
+.hdr__in{display:flex;align-items:center;gap:24px;height:104px;transition:height .45s var(--ease)}
+.hdr-space{height:104px;flex:none}
+.hdr__mark{height:52px;width:auto;transition:height .45s var(--ease)}
+.hdr__word{position:relative;display:block;height:18px}
+.hdr__word img{display:block;height:18px;width:auto;transition:opacity .45s var(--ease)}
+.hdr__word-d{position:absolute;left:0;top:0;opacity:0}
+.hdr.is-stuck{background:rgba(255,245,232,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--c-line),0 18px 40px -28px rgba(59,44,35,.5);color:var(--c-dark)}
+.hdr.is-stuck .hdr__in{height:76px}
+.hdr.is-stuck .hdr__mark{height:42px}
+.hdr.is-stuck .hdr__word-l{opacity:0}.hdr.is-stuck .hdr__word-d{opacity:1}
+.hdr.is-stuck .btn--line{color:var(--c-dark);box-shadow:inset 0 0 0 1px rgba(59,44,35,.45)}
+.hdr.is-stuck .btn--sand>.btn__in--hover{background:var(--c-dark);color:var(--c-cream)}
+.hdr.is-stuck .menu-btn{color:var(--c-dark);border-color:rgba(59,44,35,.45)}
+.hdr.is-stuck .menu-btn:hover{background:var(--c-dark);color:var(--c-cream)}
+/* Кнопка «наверх»: появляется, когда пользователь начинает листать вверх, и прячется при прокрутке вниз */
+.totop{position:fixed;right:24px;bottom:24px;z-index:45;width:56px;height:56px;border-radius:50%;border:0;background:var(--c-dark);color:var(--c-cream);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 16px 34px -14px rgba(36,26,20,.7);opacity:0;visibility:hidden;transform:translateY(20px);transition:opacity .4s var(--ease),transform .4s var(--ease),visibility 0s .4s,background var(--dur) var(--ease)}
+.is-pinjs .totop{position:absolute;bottom:auto;top:calc(var(--h0,0px) + var(--vh,860px) - 80px)}
+.totop.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .4s var(--ease),transform .4s var(--ease),background var(--dur) var(--ease)}
+.totop:hover{background:var(--c-accent)}
+.totop svg{transition:transform var(--dur) var(--ease)}.totop:hover svg{transform:translateY(-3px)}
+
+/* ===== МЕНЮ-ПОПАП ===== */
+.menu{position:fixed;left:0;top:0;width:100%;height:100%;z-index:60;background:var(--c-dark-2);color:var(--c-cream);visibility:hidden;clip-path:circle(0px at calc(100% - 84px) 52px);transition:clip-path .8s var(--ease),visibility 0s .8s;overflow:hidden}
+.menu.is-open{visibility:visible;clip-path:circle(160% at calc(100% - 84px) 52px);transition:clip-path 1s var(--ease)}
+/* Пункты меню в две колонки по четыре: сверху вниз, затем вторая колонка */
+.menu__nav{display:grid;grid-template-rows:repeat(4,auto);grid-auto-flow:column;column-gap:clamp(24px,5vw,80px);justify-content:start}
+.menu__link{display:block;text-decoration:none;font-weight:300;font-size:clamp(28px,3.6vw,52px);line-height:1.3;color:var(--c-cream);opacity:0;transform:translateY(34px);transition:opacity .6s var(--ease),transform .7s var(--ease),color var(--dur) var(--ease),padding-left var(--dur) var(--ease)}
+.menu__link:hover{color:var(--c-sand);padding-left:18px}
+.is-open .menu__link{opacity:1;transform:none}
+.is-open .menu__link:nth-child(1){transition-delay:.15s,.15s,0s,0s}.is-open .menu__link:nth-child(2){transition-delay:.2s,.2s,0s,0s}
+.is-open .menu__link:nth-child(3){transition-delay:.25s,.25s,0s,0s}.is-open .menu__link:nth-child(4){transition-delay:.3s,.3s,0s,0s}
+.is-open .menu__link:nth-child(5){transition-delay:.35s,.35s,0s,0s}.is-open .menu__link:nth-child(6){transition-delay:.4s,.4s,0s,0s}
+.is-open .menu__link:nth-child(7){transition-delay:.45s,.45s,0s,0s}.is-open .menu__link:nth-child(8){transition-delay:.5s,.5s,0s,0s}
+.menu__side{opacity:0;transition:opacity .8s var(--ease) .45s}.is-open .menu__side{opacity:1}
+.menu-btn{display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 20px 0 22px;border-radius:999px;border:1px solid rgba(255,245,232,.6);background:transparent;color:var(--c-cream);font-family:inherit;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background var(--dur) var(--ease),color var(--dur) var(--ease)}
+.menu-btn:hover{background:var(--c-cream);color:var(--c-dark-2)}
+.menu-btn span.bars{display:flex;flex-direction:column;gap:6px}
+.menu-btn span.bars i{display:block;width:20px;height:2px;border-radius:1px;background:currentColor;transition:transform var(--dur) var(--ease)}
+.menu-btn:hover span.bars i:first-child{transform:translateX(4px)}
+
+.soc{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,245,232,.4);color:var(--c-cream);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:background var(--dur) var(--ease),color var(--dur) var(--ease),border-color var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.soc:hover{background:var(--c-sand);border-color:var(--c-sand);color:var(--c-dark-2);transform:translateY(-3px)}
+
+/* ===== ВИДЕО-ФОН ===== */
+.bgvideo{position:absolute;left:0;top:-10%;width:100%;height:120%;transform:translate3d(0,var(--py,0px),0);background:var(--c-dark-2)}
+/* Три ролика лежат стопкой. Активный плавно проявляется поверх предыдущего, поэтому стыка не видно */
+.vclip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 2s ease}
+.vclip.is-on{opacity:1}
+
+/* ===== ШОУРУМЫ И КАРТА ===== */
+.shop{width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--c-line);font-family:inherit;color:inherit;cursor:pointer;padding:22px 0 22px 0;display:flex;gap:18px;align-items:flex-start;position:relative;transition:padding-left var(--dur) var(--ease),background var(--dur) var(--ease)}
+.shop::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c-accent);transform:scaleY(0);transition:transform var(--dur) var(--ease)}
+.shop:hover{padding-left:14px}
+.shop.is-on{padding-left:22px;background:var(--c-bg)}
+.shop.is-on::before{transform:scaleY(1)}
+.shop__num{width:40px;height:40px;border-radius:50%;border:1px solid var(--c-bronze);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex-shrink:0;transition:background var(--dur) var(--ease),color var(--dur) var(--ease)}
+.shop.is-on .shop__num{background:var(--c-accent);border-color:var(--c-accent);color:#fff}
+.shop__more{max-height:0;opacity:0;overflow:hidden;transition:max-height .6s var(--ease),opacity .6s var(--ease)}
+.shop.is-on .shop__more{max-height:120px;opacity:1}
+.map{position:relative;overflow:hidden;border-radius:4px;aspect-ratio:4/3;background:#E9E2D6}
+.map__canvas{position:absolute;left:50%;top:50%;width:210%;aspect-ratio:4/3;transition:transform 1.3s var(--ease);will-change:transform}
+.map__img{position:absolute;inset:0;width:100%;height:100%;display:block;filter:grayscale(.85) sepia(.28) contrast(.92) brightness(1.04)}
+.pin{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;background:transparent;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
+.pin i{display:block;width:16px;height:16px;border-radius:50%;background:var(--c-dark);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4);transition:transform var(--dur) var(--ease),background var(--dur) var(--ease)}
+.pin:hover i{transform:scale(1.25)}
+.pin.is-on i{background:var(--c-accent);transform:scale(1.6)}
+.pin.is-on::before{content:"";position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(123,81,38,.35);animation:ping 2s ease-out infinite}
+@keyframes ping{0%{transform:scale(.4);opacity:1}100%{transform:scale(2.2);opacity:0}}
+.pin__label{position:absolute;bottom:46px;left:50%;transform:translate(-50%,8px);background:var(--c-dark);color:var(--c-cream);font-size:14px;font-weight:700;padding:8px 14px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease);pointer-events:none}
+.pin.is-on .pin__label{opacity:1;transform:translate(-50%,0)}
+
+/* ===== СОСТАВ: реальные слои ===== */
+.layers{display:flex;flex-direction:column;align-items:center;padding:30px 0 60px}
+.layers__row{position:relative;width:100%;display:flex;justify-content:center;margin-top:-150px;transition:margin-top .8s var(--ease)}
+.layers__row:first-child{margin-top:0}
+.layers:hover .layers__row:not(:first-child){margin-top:-84px}
+.layers__item{width:340px;height:200px;border-radius:10px;transform:rotateX(58deg) rotateZ(-38deg);overflow:hidden;position:relative}
+.layers__item img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.15) brightness(.95)}
+.layers__stone{box-shadow:7px 7px 0 #4b4a48,0 40px 50px -20px rgba(0,0,0,.7)}
+.layers__resin{background:radial-gradient(70% 45% at 28% 22%,rgba(255,255,255,.6),rgba(255,255,255,0) 60%),linear-gradient(135deg,rgba(244,196,96,.82),rgba(203,132,38,.66));box-shadow:inset 0 0 0 1.5px rgba(255,236,190,.85),3px 3px 0 rgba(160,100,20,.7),0 30px 40px -20px rgba(0,0,0,.6);backdrop-filter:blur(1px)}
+.layers__fiber{background-color:#F3F1EA;background-image:repeating-linear-gradient(0deg,rgba(110,108,98,.6) 0 1.5px,transparent 1.5px 7px),repeating-linear-gradient(90deg,rgba(110,108,98,.6) 0 1.5px,transparent 1.5px 7px);box-shadow:inset 0 0 0 1px #cfcabd,3px 3px 0 #b9b4a6,0 30px 40px -20px rgba(0,0,0,.6)}
+.layers__tag{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:12px;font-size:15px;font-weight:700;color:var(--c-cream);white-space:nowrap}
+.layers__tag::before{content:"";width:46px;height:1px;background:var(--c-sand)}
+
+
+/* ===== ПОЛЯ С ПЛАВАЮЩЕЙ ПОДПИСЬЮ ===== */
+.fl{position:relative;display:block}
+.fl input{width:100%;height:60px;border:0;border-bottom:1px solid var(--c-bronze);background:transparent;padding:24px 0 6px;font-family:inherit;font-size:20px;color:inherit;box-sizing:border-box;outline:none;border-radius:0;transition:border-color .3s var(--ease),box-shadow .3s var(--ease)}
+.fl input:focus{border-bottom-color:var(--c-accent);box-shadow:0 1px 0 var(--c-accent)}
+.fl span{position:absolute;left:0;top:24px;font-size:20px;line-height:1.2;color:var(--c-muted);pointer-events:none;transform-origin:left top;transition:transform .35s var(--ease),color .35s var(--ease)}
+.fl input:focus+span,.fl input:not(:placeholder-shown)+span{transform:translateY(-20px) scale(.66);color:var(--c-accent)}
+
+/* ===== FAQ: плавное раскрытие ===== */
+.faq__body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--ease)}
+.faq__body.is-open{grid-template-rows:1fr}
+.faq__body>div{overflow:hidden;min-height:0}
+.faq__body p{opacity:0;transform:translateY(-8px);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.faq__body.is-open p{opacity:1;transform:none;transition-delay:.15s}
+
+/* ===== СРАВНЕНИЕ МАТЕРИАЛОВ ===== */
+.cmp{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px;align-items:stretch}
+.cmp__card{border-radius:6px;padding:32px;display:flex;flex-direction:column;gap:22px;background:var(--c-bg);transition:transform var(--dur) var(--ease)}
+.cmp__card:hover{transform:translateY(-6px)}
+.cmp__card--top{background:var(--c-dark);color:var(--c-cream);position:relative;overflow:hidden}
+.cmp__track{height:6px;border-radius:3px;background:rgba(110,90,74,.18);overflow:hidden}
+.cmp__card--top .cmp__track{background:rgba(255,245,232,.16)}
+.cmp__fill{height:100%;border-radius:3px;background:var(--c-bronze);transform-origin:left;transition:transform 1.3s var(--ease) .25s}
+.cmp__card--top .cmp__fill{background:var(--c-sand)}
+.is-scroll [data-anim] .cmp__fill{transform:scaleX(0)}
+.is-scroll [data-anim].is-in .cmp__fill{transform:scaleX(1)}
+
+/* ===== ПОПАП ЗАЯВКИ ===== */
+.rs-page{position:relative}
+.modal{position:fixed;left:0;top:0;width:100%;height:100%;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;visibility:hidden;opacity:0;transition:opacity .4s var(--ease),visibility 0s .4s}
+.modal.is-open{visibility:visible;opacity:1;transition:opacity .4s var(--ease)}
+.is-pinjs .modal{position:absolute;top:var(--v0,0px);height:var(--vh,860px)}
+.modal__bg{position:absolute;inset:0;width:100%;height:100%;background:rgba(36,26,20,.74);backdrop-filter:blur(6px);border:0;padding:0;cursor:pointer}
+.modal__card{position:relative;width:min(520px,100%);background:var(--c-cream);color:var(--c-ink);border-radius:6px;padding:clamp(28px,4vw,48px);box-sizing:border-box;display:flex;flex-direction:column;gap:18px;transform:translateY(34px) scale(.97);transition:transform .55s var(--ease);box-shadow:0 50px 100px -30px rgba(0,0,0,.6)}
+.modal.is-open .modal__card{transform:none}
+.modal__x{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--c-bronze);background:transparent;color:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background var(--dur) var(--ease),color var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.modal__x:hover{background:var(--c-dark);color:var(--c-cream);transform:rotate(90deg)}
+
+/* ===== СТАТЬИ ===== */
+.art{text-decoration:none;display:flex;flex-direction:column;gap:18px}
+.art__img{position:relative;overflow:hidden;border-radius:6px;aspect-ratio:16/11}
+.art__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.3s var(--ease)}
+.art:hover .art__img img{transform:scale(1.07)}
+.art__tag{position:absolute;left:14px;top:14px;background:var(--c-cream);color:var(--c-dark);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:8px 14px;border-radius:999px}
+.art__title{font-size:26px;font-weight:700;line-height:1.2;transition:color var(--dur) var(--ease)}
+.art:hover .art__title{color:var(--c-accent)}
+
+
+/* ===== СОСТАВ: веер слоёв. Активный слой отгибается, остальные затемняются ===== */
+.fan{display:block;width:100%;height:auto}
+/* Веер прижат к правому и нижнему краю секции: срез листов совпадает с краем экрана */
+.fan-sec{min-height:820px;display:flex;align-items:center;padding:96px 0!important}
+.fan-sec>.wrap{width:100%}
+.fan-text{max-width:40%}
+.fan-wrap{position:absolute;right:0;bottom:0;height:96%;width:68%;z-index:1;pointer-events:none}
+.fan-wrap .fan{width:100%;height:100%}
+.fan__sheet{pointer-events:auto}
+.fan__sheet{transform-box:view-box;transform-origin:1010px 770px;cursor:pointer;transition:transform 1s var(--ease),filter .6s var(--ease);filter:drop-shadow(-10px 8px 14px rgba(0,0,0,.5)) brightness(.74)}
+.fan__sheet.is-on{filter:drop-shadow(-22px 16px 28px rgba(0,0,0,.7)) brightness(1.06)}
+.lay{display:block;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid rgba(255,245,232,.18);padding:20px 0 20px 0;font-family:inherit;color:var(--c-cream);cursor:pointer;position:relative;transition:padding-left var(--dur) var(--ease)}
+.lay::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--c-sand);transform:scaleY(0);transform-origin:top;transition:transform var(--dur) var(--ease)}
+.lay.is-on{padding-left:22px}.lay.is-on::before{transform:scaleY(1)}
+.lay__num{font-weight:700;color:var(--c-sand);letter-spacing:.1em;font-size:16px}
+.lay__title{font-size:26px;font-weight:300;line-height:1.2;transition:color var(--dur) var(--ease)}
+.lay.is-on .lay__title{color:var(--c-sand)}
+.lay__hint{margin-left:auto;font-size:15px;color:var(--c-on-dark-2)}
+.lay__body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.lay.is-on .lay__body{grid-template-rows:1fr}
+.lay__body>span{overflow:hidden;min-height:0;display:block}
+.lay__text{display:block;padding-top:10px;font-size:18px;line-height:1.5;color:var(--c-on-dark);max-width:460px;opacity:0;transition:opacity .5s var(--ease)}
+.lay.is-on .lay__text{opacity:1;transition-delay:.15s}
+
+/* ===== ВТОРОЙ БЛОК: плавающие фото, при прокрутке расходятся в стороны ===== */
+/* Блок 2: две ровные колонки фото со сдвигом по высоте; при прокрутке колонки едут навстречу */
+.col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.col__c{display:flex;flex-direction:column;gap:20px}
+.col__c--b{margin-top:96px}
+.col__item{overflow:hidden;border-radius:4px}
+.col__item img{display:block;width:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.col__item:hover img{transform:scale(1.04)}
+
+/* ===== ПРОЧЕЕ ===== */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+/* Галерея: сетка 4 x 5 без пустот — 1 большое, 1 широкое, 6 вертикальных, 2 малых фото */
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,16.6vw,280px);gap:20px}
+.gal__item{position:relative;overflow:hidden;border-radius:4px;display:block;color:var(--c-cream);text-decoration:none;grid-area:var(--ga)}
+.gal__item img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 50%);transition:transform 1.4s var(--ease)}
+.gal__item:hover img{transform:scale(1.07)}
+.gal__cap{position:absolute;left:0;right:0;bottom:0;padding:48px 22px 18px;background:linear-gradient(180deg,transparent,rgba(36,26,20,.88));transform:translateY(30%);opacity:0;transition:transform var(--dur) var(--ease),opacity var(--dur) var(--ease)}
+.gal__item:hover .gal__cap{transform:none;opacity:1}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.step{padding:36px 28px 36px 0;border-top:1px solid var(--c-line);transition:border-color var(--dur) var(--ease)}
+.step:hover{border-color:var(--c-accent)}
+.step__num{font-size:88px;line-height:1;font-weight:300;color:var(--c-sand);transition:transform var(--dur) var(--ease)}
+.step:hover .step__num{transform:translateX(10px)}
+.marquee{display:flex;overflow:hidden}
+.marquee__track{display:flex;flex-shrink:0;gap:20px;padding-right:20px;animation:marquee 70s linear infinite}
+.marquee:hover .marquee__track{animation-play-state:paused}
+@keyframes marquee{to{transform:translateX(-100%)}}
+.card-lift{transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+.card-lift:hover{transform:translateY(-8px);box-shadow:0 30px 60px -30px rgba(59,44,35,.45)}
+.chip{transition:background var(--dur) var(--ease),color var(--dur) var(--ease),transform .2s var(--ease)}
+.chip:hover{transform:translateY(-2px)}
+.faq__icon{transition:transform var(--dur) var(--ease),background var(--dur) var(--ease),color var(--dur) var(--ease)}
+.faq__icon--open{transform:rotate(45deg);background:var(--c-accent);color:#fff}
+.outline-text{font-weight:800;color:transparent;-webkit-text-stroke:1px rgba(255,245,232,.45);white-space:nowrap}
+.no-motion *,.no-motion *::before,.no-motion *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.rs-page *{animation:none!important}}
+
+/* ===== ПРЕЛОАДЕР =====
+   Тёмная плашка с логотипом. Когда страница загрузилась, светлые буквы гаснут и становятся «окнами»
+   (в плашке по форме надписи вырезана маска — сквозь буквы виден первый экран), затем плашка
+   наезжает на зрителя через букву T и растворяется. */
+.pre{--pw:min(64vw,460px);position:fixed;left:0;top:0;width:100%;height:100%;z-index:200;overflow:hidden}
+.is-pinjs .pre{position:absolute;top:var(--h0,0px);height:var(--vh,860px)}
+.pre__plate{position:absolute;inset:0;background:var(--c-dark-2);
+  -webkit-mask-image:url(media/c67a9ad39a5bc7e2d66edd09ac193e4e.jpg),linear-gradient(#000,#000);mask-image:url(media/c67a9ad39a5bc7e2d66edd09ac193e4e.jpg),linear-gradient(#000,#000);
+  -webkit-mask-size:var(--pw) auto,100% 100%;mask-size:var(--pw) auto,100% 100%;
+  -webkit-mask-position:center,center;mask-position:center,center;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  transform-origin:calc(50% + var(--pw) * .121) 50%;will-change:transform,opacity}
+.pre__word{position:absolute;left:50%;top:50%;width:var(--pw);height:auto;transform:translate(-50%,-50%);animation:preIn .9s var(--ease) both}
+.pre__mark{position:absolute;left:50%;top:calc(50% - 84px);height:76px;width:auto;transform:translate(-50%,-50%);animation:preIn .9s var(--ease) both,prePulse 2.4s ease-in-out .9s infinite}
+@keyframes preIn{from{opacity:0}to{opacity:1}}
+@keyframes prePulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
+.pre.is-open{pointer-events:none}
+.pre.is-open .pre__word{opacity:0;transition:opacity .7s ease;animation:none}
+.pre.is-open .pre__mark{opacity:0;transition:opacity .45s ease;animation:none}
+.pre.is-open .pre__plate{transform:scale(170);opacity:0;transition:transform 1.7s cubic-bezier(.76,0,.9,.3) .55s,opacity .45s ease 1.8s}
+.pre.is-done,.no-motion .pre{display:none}
+
+/* ===== v5: правки по UX-разбору ===== */
+.hdr__call{display:none;width:44px;height:44px;border-radius:50%;align-items:center;justify-content:center;background:var(--c-sand);color:var(--c-dark-2);flex:none}
+.prod__meta{display:flex;justify-content:space-between;gap:12px;align-items:baseline;color:inherit;text-decoration:none}
+.prod__order-m{display:none;height:44px;border-radius:999px;border:1px solid rgba(255,245,232,.5);background:transparent;color:var(--c-cream);font-family:inherit;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.shop__route{display:inline-flex;align-items:center;gap:8px;margin-top:8px;min-height:44px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c-accent);text-decoration:none}
+.shop__route:hover{color:var(--c-dark)}
+div.shop{cursor:pointer;box-sizing:border-box}
+/* Шоурумы: колонка со списком тянется на высоту карты, внизу — плашка с телефоном, чтобы не было пустоты */
+.shop-help{margin-top:auto;padding-top:28px}
+.shop-help__in{background:var(--c-dark);color:var(--c-cream);border-radius:4px;padding:26px 28px;display:flex;flex-direction:column;gap:20px}
+.map{min-height:100%}
+/* Формы: ошибка под полем и экран «заявка отправлена» */
+.rs-page{overflow-x:clip}
+.fl__err{display:none;font-style:normal;font-size:14px;color:#B3261E;margin-top:6px}
+.fl.is-err .fl__err{display:block}
+.fl.is-err input{border-bottom-color:#B3261E;box-shadow:0 1px 0 #B3261E}
+.form-ok{display:none;flex-direction:column;align-items:flex-start;gap:12px;padding:24px 0;animation:rise0 .6s var(--ease) both}
+.form-ok__ic{width:56px;height:56px;border-radius:50%;background:var(--c-dark);color:var(--c-cream);display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.lead-form.is-sent>*:not(.form-ok):not(.modal__x){display:none!important}
+.lead-form.is-sent>.form-ok{display:flex}
+
+/* ===== v6: СВЕТЛАЯ ПРЕМИУМ-ВЕРСИЯ =====
+   Больше белого и воздуха, спокойный шрифт для чтения, тонкие линии, медленные плавные анимации. */
+:root{
+  --c-cream:#FFFFFF; --c-bg:#FFFFFF; --c-tint:#F6F2EC; --c-line:rgba(46,34,27,.12);
+  --c-muted:#73665B; --c-on-dark:#EDE6DC;
+  --ease:cubic-bezier(.16,1,.3,1); --dur:.8s;
+  --f-text:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+::selection{background:var(--c-sand);color:#fff}
+/* Воздух */
+.sec{padding:clamp(96px,12vw,208px) 0}
+.sec--tint{background:var(--c-tint)}
+/* Типографика: Phenomena — заголовки, цифры, кнопки; Manrope — текст для чтения */
+.h2{font-size:clamp(40px,4.6vw,78px);line-height:1.1;letter-spacing:-.01em}
+.h-display{letter-spacing:-.015em;line-height:1.06}
+.rs-page p:not([data-anim="title"]),.rs-page .lead,.rs-page input,.rs-page textarea,.rs-page label,
+.acc__desc,.lay__text,.lay__hint,.fl span,.fl em{font-family:var(--f-text);letter-spacing:0}
+.rs-page p:not([data-anim="title"]){font-size:16px!important;line-height:1.7!important}
+.rs-page .lead{font-size:clamp(16px,1.05vw,18px)!important;line-height:1.75!important}
+.acc__desc,.lay__text{font-size:15px;line-height:1.65}
+/* Кнопки: чёткая геометрия, спокойный ховер */
+.btn{border-radius:2px;height:58px;padding:0 36px;font-size:13px;letter-spacing:.2em}
+.btn__in{transition:transform .8s var(--ease)}
+.btn--line{box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
+.link{font-size:13px;letter-spacing:.2em}
+/* Шапка: матовое стекло и волосяная линия вместо тени */
+.hdr.is-stuck{background:rgba(255,255,255,.72);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);box-shadow:0 1px 0 rgba(46,34,27,.08)}
+/* Появление при прокрутке: мягче и медленнее, без рывков и переворотов */
+.is-scroll [data-anim]{transition:opacity 1.4s var(--ease),transform 1.6s var(--ease),clip-path 1.6s var(--ease),filter 1.4s var(--ease)}
+.is-scroll [data-anim="up"]{transform:translateY(32px)}
+.is-scroll [data-anim="left"]{transform:translateX(-36px)}
+.is-scroll [data-anim="right"]{transform:translateX(36px)}
+.is-scroll [data-anim="scale"]{transform:translateY(32px) scale(.97)}
+.is-scroll [data-anim="flip"]{transform:translateY(44px)}
+/* Каталог на белом */
+#catalog .tab{color:var(--c-muted)}
+#catalog .tab:hover,#catalog .tab.is-on{color:var(--c-ink)}
+#catalog .tab.is-on{font-weight:400}
+#catalog .tab::after{background:var(--c-ink);height:1px}
+#catalog .prod,#catalog .prod:hover{color:var(--c-ink)}
+#catalog .prod__order-m{border-color:var(--c-line);color:var(--c-ink)}
+.prods{gap:28px}
+.prod__frame,.col__item,.acc__item,.gal__item,.map,.cmp__card,.step__ph,.faq__ph{border-radius:2px}
+/* Фото: единая спокойная гамма */
+.gal__item img,.col__item img,.acc__img,.step__ph img,.faq__ph img{filter:saturate(.88) contrast(1.03)}
+.gal{gap:24px}
+/* Шаги с фото работ */
+.steps{gap:0 32px}
+.step{padding:0 0 8px;border-top:0}
+.step__ph{aspect-ratio:4/5;overflow:hidden;margin-bottom:32px}
+.step__ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
+.step:hover .step__ph img{transform:scale(1.05)}
+.step__num{font-size:15px;font-weight:700;letter-spacing:.2em;color:var(--c-bronze);padding-bottom:18px;border-bottom:1px solid var(--c-line)}
+.step:hover .step__num{transform:none}
+/* Вопросы: фото под заголовком */
+.faq__ph{width:100%;max-width:460px;aspect-ratio:4/5;overflow:hidden;margin-top:28px}
+.faq__ph img{display:block;width:100%;height:100%;object-fit:cover}
+/* Сравнение и шоурумы на белом */
+.cmp{gap:24px}
+.cmp__card{background:var(--c-tint);padding:40px}
+.cmp__card--top{background:var(--c-dark-2)}
+.cmp__track{height:2px}
+.shop.is-on{background:var(--c-tint)}
+/* Карточки помещений — вход в категории галереи */
+.acc{height:680px;gap:12px}
+.acc__go{position:absolute;top:24px;right:24px;display:inline-flex;align-items:center;gap:12px;height:46px;padding:0 15px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55);color:#fff;background:rgba(28,22,18,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background var(--dur) var(--ease),color var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+.acc__go>span{max-width:0;overflow:hidden;white-space:nowrap;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-right:-12px;transition:max-width .9s var(--ease),margin-right .9s var(--ease)}
+.acc__item:hover .acc__go{background:#fff;color:var(--c-dark-2);box-shadow:none}
+.acc__item:hover .acc__go>span{max-width:190px;margin-right:0}
+/* Состав шпона на белом */
+.fan-sec .lay{color:var(--c-ink);border-bottom-color:var(--c-line)}
+.fan-sec .lay::before{background:var(--c-accent);width:1px}
+.fan-sec .lay__num{color:var(--c-bronze)}
+.fan-sec .lay.is-on .lay__title{color:var(--c-accent)}
+.fan-sec .lay__hint,.fan-sec .lay__text{color:var(--c-muted)}
+.fan__sheet{filter:drop-shadow(-10px 12px 20px rgba(46,34,27,.22)) brightness(.92)}
+.fan__sheet.is-on{filter:drop-shadow(-24px 20px 36px rgba(46,34,27,.32)) brightness(1.04)}
+
+/* ===== v7: мягкие «люксовые» анимации, кнопки и карточки товара ===== */
+:root{--dur:.9s;--slow:1.5s}
+/* Кнопки: без стрелок; при наведении акцентный цвет наезжает на кнопку слева-сверху краем большого круга (видна плавно скруглённая кромка, а не растущий кружок),
+   а текст меняет цвет ровно по границе заливки (поверх лежит копия надписи в цвете заливки, обрезанная тем же кругом) */
+.btn{isolation:isolate}
+.btn>.btn__in:first-child,.btn:hover>.btn__in:first-child{transform:none}
+.btn>.btn__in--hover{display:inline-flex;position:absolute;inset:0;transform:none;border-radius:0;background:var(--bf,var(--c-accent));color:var(--bc,#fff);clip-path:circle(164px at -140px -90px);transition:clip-path 1.35s var(--ease)}
+.btn:hover>.btn__in--hover,.btn:focus-visible>.btn__in--hover{transform:none;clip-path:circle(calc(142% + 172px) at -140px -90px);transition:clip-path .52s cubic-bezier(.3,.4,.5,.9)}
+.btn--sand{--bf:var(--c-accent);--bc:#fff}
+.btn--dark{--bf:var(--c-accent);--bc:#fff}
+.btn--line{--bf:var(--c-accent);--bc:#fff}
+.hdr.is-stuck .btn--line>.btn__in--hover{background:var(--c-accent);color:#fff}
+.hdr.is-stuck .btn--sand>.btn__in--hover{background:var(--c-accent);color:#fff}
+/* Ссылки и навигация: медленная линия */
+.link::after,.nav-link::after{transition:transform 1.1s var(--ease)}
+.link svg{transition:transform var(--dur) var(--ease)}
+.link:hover svg{transform:translateX(6px)}
+a,button{transition:color var(--dur) var(--ease)}
+/* Появление заголовков и текста: дольше и мягче */
+.is-scroll [data-anim="title"]{transform:translateY(.4em);transition-duration:.9s,1.6s,1.6s,1s}
+.is-scroll [data-anim="wipe"],.is-scroll [data-anim="wipe-up"],.is-scroll [data-anim="curtain"]{transition-duration:1s,1.6s,1.9s,1s}
+.is-scroll [data-d="1"]{transition-delay:.15s}.is-scroll [data-d="2"]{transition-delay:.3s}.is-scroll [data-d="3"]{transition-delay:.45s}
+/* Наведение на фото и карточки: едва заметное медленное увеличение */
+.col__item img,.acc__img,.step__ph img,.faq__ph img,.art img{transition:transform 2.2s var(--ease)}
+.col__item:hover img{transform:scale(1.03)}
+.acc__item{transition:flex 1.3s var(--ease)}
+.acc__item:hover .acc__img{transform:scale(1.04)}
+.acc__txt{transition:transform 1.3s var(--ease)}
+.acc__desc{transition:opacity 1s var(--ease)}
+.step:hover .step__ph img,.faq__ph:hover img{transform:scale(1.04)}
+.tab{transition:color var(--dur) var(--ease)}
+.tab::after{transition:transform 1.1s var(--ease)}
+.shop,.lay{transition-duration:var(--dur)}
+.faq__body,.lay__body{transition-duration:1s}
+.fan__sheet{transition:transform 1.5s var(--ease),filter 1s var(--ease)}
+/* Карточки товара: компактнее, без поворота, увеличение на 0.1 */
+.prods{gap:40px 28px}
+.prod{gap:0}
+.prod__frame{aspect-ratio:1/1}
+.prod__img{transition:transform 2.4s var(--ease)}
+.prod:hover .prod__img{transform:scale(1.1)}
+.prod__foot{position:relative;height:98px;overflow:hidden}
+.prod__meta{position:absolute;left:0;right:0;top:0;padding-top:16px;transform:translateY(16px);transition:transform 1s var(--ease)}
+.prod__more{position:absolute;left:0;right:0;bottom:2px;height:40px;padding:0 22px;font-size:11px;letter-spacing:.2em;background:transparent;color:var(--c-ink);box-shadow:inset 0 0 0 1px rgba(46,34,27,.3);opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease),transform 1s var(--ease),color var(--dur) var(--ease),box-shadow var(--dur) var(--ease);--bf:var(--c-accent)}
+.prod__more{--bc:#fff}
+.prod:hover .prod__meta,.prod:focus-within .prod__meta{transform:none}
+.prod:hover .prod__more,.prod:focus-within .prod__more{opacity:1;transform:none;transition-delay:.08s}
+@media (hover:none){.prod__meta{transform:none}.prod__more{opacity:1;transform:none}}
+
+/* ===== v8: шрифтовая пара по образцу stoneleaf.fr =====
+   Заголовки — Tenor Sans (аналог URW Classico с кириллицей), прописными с разрядкой.
+   Весь остальной текст, кнопки и подписи — Manrope (аналог Work Sans с кириллицей). */
+:root{--f-display:"Tenor Sans","Optima","Candara",system-ui,sans-serif}
+.rs-page{font-family:var(--f-text);font-size:16px}
+.rs-page [style*="font-weight: 700"]{font-weight:600!important}
+/* Заголовки и крупные цифры */
+.h2,.h-display,.rs-page h1,.rs-page h2,.rs-page h3,.tab,.acc__title,.lay__title,.step__num,
+.rs-page [data-anim="title"],.rs-page [style*="font-weight: 300"]{font-family:var(--f-display);font-weight:400!important;letter-spacing:.01em}
+.h2{font-size:clamp(26px,2.55vw,46px);line-height:1.22;text-transform:uppercase;letter-spacing:.05em}
+.h-display{font-size:clamp(32px,4vw,70px);line-height:1.14;text-transform:uppercase;letter-spacing:.045em}
+.types__text h2{font-size:clamp(30px,3.5vw,60px)!important;line-height:1.16!important;text-transform:uppercase;letter-spacing:.05em}
+.rs-page p[data-anim="title"]{font-size:clamp(24px,2.7vw,44px)!important;line-height:1.32!important}
+.rs-page h3{font-size:22px!important;line-height:1.3!important;letter-spacing:.02em}
+.rs-page h1[style],.rs-page h2[style],.rs-page h3[style],.rs-page .h2[style]{font-weight:400!important}
+.tab{font-size:clamp(15px,1.15vw,18px);text-transform:uppercase;letter-spacing:.12em}
+#catalog .tab.is-on{font-weight:400}
+.acc__title{font-size:clamp(18px,1.5vw,24px);text-transform:uppercase;letter-spacing:.06em;width:clamp(170px,15vw,240px)}
+.lay__title{font-size:21px}
+.step__num{font-family:var(--f-text);font-weight:600!important}
+/* Кнопки, ссылки и подписи — Manrope */
+.btn{font-weight:600;font-size:12px;letter-spacing:.16em}
+.link,.shop__route{font-weight:600;font-size:12px;letter-spacing:.16em}
+.kicker{font-weight:600}
+.prod__more{font-size:11px}
+/* Размеры под новый шрифт там, где они были заданы под узкий Phenomena */
+.prod__meta>span:first-child{font-family:var(--f-display);font-size:19px!important;font-weight:400!important}
+.prod__meta>span:last-child{font-size:14px!important}
+#faq button{font-size:18px!important;font-weight:500!important}
+.shop span[style*="26px"]{font-family:var(--f-display);font-size:21px!important;font-weight:400!important}
+.shop span[style*="17px"]{font-size:15px!important}
+.lay__num{font-size:13px;font-weight:600}
+/* Характеристики вида шпона: вместо «таблеток» — жирная строка через вертикальную черту */
+.types__text ul{gap:6px 0!important;align-items:center}
+.types__text li{display:inline-flex;align-items:center;font-size:15px!important;font-weight:700;letter-spacing:.02em!important;padding:0!important;border:0!important;border-radius:0!important;color:#fff}
+.types__text li+li::before{content:"|";margin:0 16px;font-weight:400;color:var(--c-sand)}
+
+/* Мелкие заголовки (до ~24px): у Tenor Sans тонкие штрихи на таком размере пропадают, поэтому здесь Manrope */
+.rs-page h3,.rs-page h3[style],.lay__title,.tab,.prod__meta>span:first-child,.shop span[style*="26px"]{font-family:var(--f-text)!important;font-weight:500!important;letter-spacing:0}
+.rs-page h3{font-size:20px!important}
+.prod__meta>span:first-child{font-size:17px!important}
+.shop span[style*="26px"]{font-size:19px!important}
+.lay__title{font-size:19px}
+.tab{letter-spacing:.1em;font-size:clamp(13px,1vw,15px)}
+#catalog .tab.is-on{font-weight:600!important}
+/* Веер слоёв: убираем «торец» листа — на белом фоне он тёмной полоской выпирал у выреза */
+.fan__sheet>path:first-child{display:none}
+/* Меню: выезжает из-за правого верхнего угла краем большого круга (центр далеко за углом),
+   поэтому не видно ни точки, ни маленького кружка; закрывается тем же путём обратно */
+.menu{clip-path:circle(840px at calc(100% + 600px) -600px);transition:clip-path 1.1s cubic-bezier(.6,0,.2,1),visibility 0s 1.1s}
+.menu.is-open{clip-path:circle(calc(142% + 860px) at calc(100% + 600px) -600px);transition:clip-path 1.2s cubic-bezier(.6,0,.2,1)}
+/* Прелоадер v2: буквы ROCK STONE всплывают снизу по одной; потом надпись плавно гаснет,
+   превращаясь в «окна» на первый экран, и плашка наезжает на зрителя */
+.pre__word{position:absolute;left:50%;top:50%;width:var(--pw);height:auto;aspect-ratio:1200/138;transform:translate(-50%,-50%);animation:none;transition:opacity 1.5s cubic-bezier(.45,0,.25,1)}
+.pre__word::before{content:"";position:absolute;inset:-3px;background:var(--c-dark-2)}
+.pre__word i{position:absolute;inset:0;background:url(media/c67a9ad39a5bc7e2d66edd09ac193e4e.jpg) center/100% 100% no-repeat;opacity:0;transform:translateY(70%);animation:preL 1.1s cubic-bezier(.16,1,.3,1) forwards}
+.pre__word i:nth-child(1){clip-path:inset(-60% 89.92% -60% 0.00%);animation-delay:0.20s}
+.pre__word i:nth-child(2){clip-path:inset(-60% 78.46% -60% 10.08%);animation-delay:0.29s}
+.pre__word i:nth-child(3){clip-path:inset(-60% 68.42% -60% 21.54%);animation-delay:0.38s}
+.pre__word i:nth-child(4){clip-path:inset(-60% 55.37% -60% 31.58%);animation-delay:0.47s}
+.pre__word i:nth-child(5){clip-path:inset(-60% 41.96% -60% 44.63%);animation-delay:0.56s}
+.pre__word i:nth-child(6){clip-path:inset(-60% 32.21% -60% 58.04%);animation-delay:0.65s}
+.pre__word i:nth-child(7){clip-path:inset(-60% 20.54% -60% 67.79%);animation-delay:0.74s}
+.pre__word i:nth-child(8){clip-path:inset(-60% 9.58% -60% 79.46%);animation-delay:0.83s}
+.pre__word i:nth-child(9){clip-path:inset(-60% 0.00% -60% 90.42%);animation-delay:0.92s}
+@keyframes preL{to{opacity:1;transform:none}}
+.pre.is-open .pre__word{opacity:0;transition:opacity 1.5s cubic-bezier(.45,0,.25,1);animation:none}
+.pre.is-open .pre__plate{transform:scale(170);opacity:0;transition:transform 2s cubic-bezier(.7,0,.86,.28) 1s,opacity .6s ease 2.5s}
+
+/* Весь сайт на чистом белом: молочная подложка у блоков убрана */
+:root{--c-tint:#FFFFFF}
+.sec--tint{background:#fff}
+.shop.is-on{background:transparent}
+.marquee__track article{border:1px solid var(--c-line)}
+/* Меню: шрифт заголовков (Tenor Sans, прописные, с разрядкой) */
+.menu__link{font-family:var(--f-display);font-weight:400;text-transform:uppercase;letter-spacing:.05em;font-size:clamp(22px,2.5vw,40px);line-height:1.5}
+@media (max-width:640px){.menu .menu__link{font-size:19px;letter-spacing:.04em;line-height:1.9}}
+/* Карточка товара v3: название ближе к фото; при наведении подпись и кнопка поднимаются, наезжая на фото */
+.prod__foot{height:52px;overflow:visible;z-index:2;background:var(--c-surface);transition:transform 1s var(--ease)}
+.prod__meta{padding-top:14px;transform:none}
+.prod__more{top:50px;bottom:auto}
+.prod:hover .prod__foot,.prod:focus-within .prod__foot{transform:translateY(-50px)}
+@media (max-width:1024px),(hover:none){
+  .prod__foot{height:112px}
+  .prod:hover .prod__foot,.prod:focus-within .prod__foot{transform:none}
+  .prod__more{top:auto;bottom:2px;opacity:1;transform:none}
+}
+/* Меню: «Каталог» выделен цветом и стрелкой */
+.menu .menu__link--hl{color:var(--c-sand)}
+.menu .menu__link--hl svg{display:inline-block;vertical-align:middle;position:relative;top:-.06em;margin-left:.45em;width:.62em;height:.62em;transition:transform var(--dur) var(--ease)}
+.menu .menu__link--hl:hover{color:#fff}
+.menu .menu__link--hl:hover svg{transform:translateX(8px)}
+/* Шаги без фото: крупная цифра, тонкая линия, свободные отступы */
+.steps{gap:0 48px}
+.step{padding:0 0 8px}
+.step__num{font-family:var(--f-display);font-size:60px;line-height:1;font-weight:400!important;letter-spacing:.02em;color:var(--c-sand);padding-bottom:28px;margin-bottom:8px;border-bottom:1px solid var(--c-line)}
+
+
+/* ===== ВОПРОСЫ И ОТВЕТЫ ===== */
+.fqp{background:var(--c-surface);color:var(--c-ink);padding:28px 0 clamp(72px,8vw,150px)}
+.crumbs{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--c-muted)}
+.crumbs a{color:inherit;text-decoration:none;transition:color var(--dur) var(--ease)}.crumbs a:hover{color:var(--c-ink)}
+.crumbs span:last-child{color:var(--c-ink)}
+.fqp__grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,120px);align-items:start;margin-top:clamp(40px,4vw,72px)}
+.fqp__side{position:sticky;top:116px;display:flex;flex-direction:column;gap:28px;align-items:flex-start}
+.fqp__title{margin:0;font-size:clamp(34px,4vw,72px)!important;line-height:1.08;text-transform:uppercase;letter-spacing:.045em}
+.fl--area textarea{display:block;width:100%;min-height:104px;border:0;border-bottom:1px solid var(--c-bronze);background:transparent;padding:26px 0 8px;font-family:inherit;font-size:20px!important;line-height:1.4!important;color:inherit;box-sizing:border-box;outline:none;border-radius:0;resize:vertical;transition:border-color .3s var(--ease),box-shadow .3s var(--ease)}
+.fl--area textarea:focus{border-bottom-color:var(--c-accent);box-shadow:0 1px 0 var(--c-accent)}
+.fl--area textarea:focus+span,.fl--area textarea:not(:placeholder-shown)+span{transform:translateY(-20px) scale(.66);color:var(--c-accent)}
+.pacc{border-top:1px solid var(--c-line)}
+.pacc__it{border-bottom:1px solid var(--c-line)}
+.pacc__head{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;padding:28px 0;background:none;border:0;font-family:inherit;font-size:20px;font-weight:500;line-height:1.35;color:var(--c-ink);text-align:left;cursor:pointer;transition:color var(--dur) var(--ease)}
+.pacc__head:hover{color:var(--c-accent)}
+.pacc__head>span:first-child{display:flex;gap:22px;align-items:baseline}
+.fq__n{font-style:normal;font-family:var(--f-display);font-size:13px;letter-spacing:.16em;color:var(--c-sand);flex:none}
+.pacc__ic{position:relative;width:18px;height:18px;flex:none}
+.pacc__ic::before,.pacc__ic::after{content:"";position:absolute;left:0;top:8.5px;width:18px;height:1px;background:currentColor;transition:transform var(--dur) var(--ease)}
+.pacc__ic::after{transform:rotate(90deg)}.is-open>.pacc__ic::after{transform:rotate(0deg)}
+.pacc .faq__body p{margin:0;padding:0 56px 14px 0;color:var(--c-muted);max-width:820px}
+.pacc .faq__body p:last-child{padding-bottom:32px}
+.pacc .faq__body b{color:var(--c-ink);font-weight:600}
+.pacc .faq__body a{color:var(--c-accent);text-underline-offset:4px}
+@media (max-width:1024px){
+  .fqp__grid{grid-template-columns:minmax(0,1fr)}
+  .fqp__side{position:static}
+}
+@media (max-width:640px){
+  .fqp{padding-top:18px}
+  .pacc__head{font-size:17px;padding:20px 0;gap:14px}
+  .pacc__head>span:first-child{gap:12px}
+  .pacc .faq__body p{padding:0 0 12px 0}.pacc .faq__body p:last-child{padding-bottom:22px}
+}
+/* ===== АДАПТИВ ===== */
+.burger{display:none}.only-m{display:none}
+@media (max-width:1024px){
+  .nav{display:none!important}.burger{display:inline-flex}
+  .prods{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .prod__acts{flex-direction:column;gap:6px}.prod__cta{flex:none;height:40px;font-size:13px}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .acc{flex-direction:column;height:auto}.acc__item{min-height:260px}.acc__item:hover{flex:1}.acc__txt{width:100%;transform:none}.acc__title{width:auto;font-size:28px}.acc__desc{height:auto;opacity:1}
+  .types__inset{display:none}
+  .hide-t{display:none!important}
+  .fan-sec{display:block;min-height:0;padding-bottom:0!important}.fan-text{max-width:none}
+  .fan-wrap{position:relative;height:auto;width:calc(100% - 20px);margin:40px 0 0 auto}.fan-wrap .fan{height:auto}
+  .cmp{grid-template-columns:minmax(0,1fr)}
+  .layers__tag{position:static;transform:none;margin-left:-40px}
+}
+@media (max-width:860px){
+  .gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(130px,36vw,300px);grid-auto-flow:dense;gap:12px}
+  .gal__item{grid-area:auto}
+  .gal__item.is-big{grid-column:span 2;grid-row:span 2}.gal__item.is-wide{grid-column:span 2}.gal__item.is-tall{grid-row:span 2}
+}
+@media (max-width:640px){
+  .col{gap:12px}.col__c{gap:12px}.col__c--b{margin-top:48px}
+  .wrap{padding:0 20px}.hide-m{display:none!important}.only-d{display:none}.only-m{display:inline}
+  /* Первый экран на телефоне: фото на весь экран, текст прижат к низу, верхняя половина остаётся под фото */
+  .hero__img{object-position:28% 50%}
+  .hero__shade-x{display:none}
+  .hero__shade-y{background:linear-gradient(180deg,rgba(36,26,20,.7) 0%,rgba(36,26,20,.05) 22%,rgba(36,26,20,.15) 40%,rgba(36,26,20,.9) 66%,rgba(36,26,20,.98) 100%)!important}
+  .hero__main{justify-content:flex-end!important;gap:18px!important;padding-bottom:22px!important}
+  .hero .h-display{font-size:42px}
+  .hero__btns{flex-direction:column}.hero__btns .btn{width:100%;box-sizing:border-box;height:54px}
+  .hero__facts{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px!important;width:100%;padding-top:18px;border-top:1px solid rgba(255,245,232,.25)}
+  .hero__facts>div>div:first-child{font-size:30px!important}
+  .hero__facts>div>div:last-child{font-size:10px!important;letter-spacing:.1em!important}
+  .hdr__in,.hdr.is-stuck .hdr__in{height:68px}.hdr-space{height:68px}.hdr__mark,.hdr.is-stuck .hdr__mark{height:40px}
+  .totop{right:14px;bottom:14px;width:48px;height:48px}
+  .grid3,.steps{grid-template-columns:minmax(0,1fr)}
+  .is-scroll .types__nav{display:none}
+  .layers__item{width:230px;height:140px}.layers__row{margin-top:-104px}.layers:hover .layers__row:not(:first-child){margin-top:-60px}.layers__tag{display:none}
+  .menu__grid{flex-direction:column!important;gap:24px!important}.menu__link{font-size:26px}.menu__nav{column-gap:36px}
+  .menu-btn b{display:none}.menu-btn{padding:0 14px;width:48px;justify-content:center}
+}
+@media (max-width:1024px){
+  .prod__acts{display:none!important}
+  .prod__order-m{display:block;width:100%}
+  .prod__meta{flex-direction:column;gap:2px}.prod__foot{height:112px}
+  .hdr__call{display:flex}
+}
+@media (max-width:640px){
+  .nav-link,.link{min-height:44px;display:inline-flex;align-items:center}
+  /* зона нажатия высокая, а подчёркивание держим сразу под текстом */
+  .nav-link::after{bottom:calc(50% - .78em)}
+  .link{padding-bottom:0}.link::after{bottom:calc(50% - .95em)}
+  footer nav{gap:0!important}
+  section.px[style*="min-height: 680px"]{min-height:440px!important}
+}
+</style>
+</helmet>
+
+<div class="rs-page {{rootCls}}" ref="{{setRoot}}">
+
+<header class="hdr {{hdrCls}}">
+    <div class="wrap hdr__in">
+      <a href="index.html" aria-label="Rock Stone — на главную" style="display: flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0">
+        <img class="hdr__mark" src="media/7249ad910afb80faff0b5b6081a5b073.jpg" alt="">
+        <span class="hdr__word"><img class="hdr__word-l" src="media/c67a9ad39a5bc7e2d66edd09ac193e4e.jpg" alt="Rock Stone"><img class="hdr__word-d" src="media/f16829229f441d7b3d2c08916954cb02.jpg" alt="" aria-hidden="true"></span>
+      </a>
+      <div style="display: flex; align-items: center; gap: 14px; margin-left: auto">
+        <a class="btn btn--line hide-t" href="catalog.html" style="height: 48px; padding: 0 22px; font-size: 13px"><span class="btn__in"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v8M4.5 7L8 10.5 11.5 7M3 13.5h10"></path></svg> Скачать каталог</span><span class="btn__in btn__in--hover" aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v8M4.5 7L8 10.5 11.5 7M3 13.5h10"></path></svg> Скачать каталог</span></a>
+        <a class="btn btn--sand hide-m" href="#calc" onClick="{{consult}}" style="height: 48px; padding: 0 24px; font-size: 13px"><span class="btn__in">Консультация</span><span class="btn__in btn__in--hover" aria-hidden="true">Консультация</span></a>
+        <a class="hdr__call" href="tel:+998770309911" aria-label="Позвонить: +998 77 030-99-11"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3.5h4l1.6 4.6-2.2 1.5a12 12 0 0 0 6 6l1.5-2.2 4.6 1.6v4a1.5 1.5 0 0 1-1.6 1.5C10.6 19.900 4.100 13.400 3.500 5.100A1.500 1.500 0 0 1 5 3.500z"></path></svg></a>
+        <button class="menu-btn" type="button" aria-label="Открыть меню" onClick="{{openMenu}}"><span class="bars" aria-hidden="true"><i></i><i></i></span><b style="font-weight: 700">Меню</b></button>
+      </div>
+    </div>
+  </header>
+
+<div class="menu {{menuCls}}">
+    <div class="wrap" style="height: 100%; display: flex; flex-direction: column">
+      <div style="display: flex; align-items: center; justify-content: space-between; height: 104px; flex-shrink: 0">
+        <a href="index.html" onClick="{{closeMenu}}" aria-label="Rock Stone" style="display: flex; align-items: center; gap: 12px; text-decoration: none">
+          <img src="media/7249ad910afb80faff0b5b6081a5b073.jpg" alt="" style="height: 52px; width: auto">
+          <img src="media/c67a9ad39a5bc7e2d66edd09ac193e4e.jpg" alt="Rock Stone" style="height: 18px; width: auto">
+        </a>
+        <button class="menu-btn" type="button" aria-label="Закрыть меню" onClick="{{closeMenu}}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 2l12 12M14 2L2 14"></path></svg><b style="font-weight: 700">Закрыть</b></button>
+      </div>
+      <div class="menu__grid" style="flex: 1; display: flex; gap: clamp(32px, 8vw, 140px); align-items: center; padding-bottom: 48px; min-height: 0">
+        <nav class="menu__nav" style="flex: 1.5; min-width: 0">
+          <a class="menu__link" href="index.html" onClick="{{closeMenu}}">Главная</a>
+          <a class="menu__link menu__link--hl" href="catalog.html" onClick="{{closeMenu}}">Каталог<svg aria-hidden="true" width="26" height="26" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 8h12M9 3l5 5-5 5"></path></svg></a>
+          <a class="menu__link" href="video.html" onClick="{{closeMenu}}">Видео</a>
+          <a class="menu__link" href="faq.html" onClick="{{closeMenu}}">Вопросы</a>
+          <a class="menu__link" href="partner.html" onClick="{{closeMenu}}">Партнёрам</a>
+          <a class="menu__link" href="blog.html" onClick="{{closeMenu}}">Статьи</a>
+          <a class="menu__link" href="#top" onClick="{{closeMenu}}">Фотообои</a>
+          <a class="menu__link" href="contacts.html" onClick="{{closeMenu}}">Контакты</a>
+        </nav>
+        <div class="menu__side" style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 22px; align-items: flex-start">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <a href="tel:+998770309911" style="text-decoration: none; font-size: 30px; font-weight: 300">+998 77 030-99-11</a>
+            <a href="tel:+998909809669" style="text-decoration: none; font-size: 30px; font-weight: 300">+998 90 980-96-69</a>
+          </div>
+          <p style="margin: 0; font-size: 19px; font-weight: 700; line-height: 1.4; color: var(--c-cream)">Доставка по всему Узбекистану</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px">
+            <a class="btn btn--sand" href="#calc" onClick="{{consult}}" style="height: 52px; padding: 0 26px; font-size: 13px"><span class="btn__in">Консультация</span><span class="btn__in btn__in--hover" aria-hidden="true">Консультация</span></a>
+            <a class="btn btn--line" href="catalog.html" onClick="{{closeMenu}}" style="height: 52px; padding: 0 24px; font-size: 13px"><span class="btn__in"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v8M4.5 7L8 10.5 11.5 7M3 13.5h10"></path></svg> Скачать каталог</span><span class="btn__in btn__in--hover" aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v8M4.5 7L8 10.5 11.5 7M3 13.5h10"></path></svg> Скачать каталог</span></a>
+          </div>
+          <span style="display: flex; gap: 10px">
+            <a class="soc" href="#top" aria-label="Telegram"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M21 4L3 11l6 2.2L11 19l3-4 5 4z"></path><path d="M9 13.2L21 4"></path></svg></a>
+            <a class="soc" href="#top" aria-label="Instagram"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17" cy="7" r=".6" fill="currentColor"></circle></svg></a>
+            <a class="soc" href="#top" aria-label="YouTube"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"></rect><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"></path></svg></a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<button class="totop {{topCls}}" type="button" aria-label="Наверх" onClick="{{toTop}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 14V2M3 7l5-5 5 5"></path></svg></button>
+
+
+<div class="hdr-space" id="top" style="height: 76px; background: var(--c-surface)"></div>
+
+<section class="fqp" id="faq">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a><span aria-hidden="true">/</span><span>Вопросы и ответы</span></nav>
+    <div class="fqp__grid">
+      <div class="fqp__side">
+        <h1 class="fqp__title" data-anim="up" data-d="1">Вопросы и&#160;ответы</h1>
+        <p class="lead" data-anim="up" data-d="2" style="max-width: 460px">Собрали то, о чём нас спрашивают чаще всего: что это за материал, как его монтировать, как ухаживать и как заказать.</p>
+        <div data-anim="up" data-d="3" style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start; padding-top: 12px">
+          <span style="font-size: 15px; color: var(--c-muted)">Не нашли ответ?</span>
+          <button class="btn btn--dark" type="button" onClick="{{openModal}}"><span class="btn__in">Задать вопрос</span><span class="btn__in btn__in--hover" aria-hidden="true">Задать вопрос</span></button>
+        </div>
+      </div>
+      <div class="pacc">
+        <div class="pacc__it">
+          <button class="pacc__head {{fqc0}}" type="button" aria-expanded="{{fqe0}}" onClick="{{fqt0}}"><span>Где можно выбрать и приобрести каменный шпон в Ташкенте?</span><span class="pacc__ic" aria-hidden="true"></span></button>
+          <div class="faq__body {{fqc0}}"><div>
+            <p>В наших шоурумах представлены все текстуры в топовых размерах. В магазине можно выбрать камень, посмотреть примеры раскладки на стене, а также получить качественную консультацию по натуральному камню.</p>
+            <p><b>Наши адреса:</b></p>
+            <p>Чукурсай, маг. 3-114 — <a href="tel:+998991901144">+998 99 190-11-44</a></p>
+            <p>Gumbaz, маг. С-201 — <a href="tel:+998983623141">+998 98 362-31-41</a></p>
+            <p>Global Stroy, маг. 2-68 — <a href="tel:+998993071144">+998 99 307-11-44</a></p>
+          </div></div>
+        </div>
+        <div class="pacc__it">
+          <button class="pacc__head {{fqc1}}" type="button" aria-expanded="{{fqe1}}" onClick="{{fqt1}}"><span>Что такое каменный шпон?</span><span class="pacc__ic" aria-hidden="true"></span></button>
+          <div class="faq__body {{fqc1}}"><div>
+            <p>Каменный шпон — это инновационный материал в сфере строительства. Срез натурального камня, закреплённый на полимерную смолу, может изготавливаться из мрамора, сланца, песчаника, кварцита или слюды. Этот материал сохраняет все свойства натурального камня, но при этом лёгкий и гибкий.</p>
+            <p>Вес материала не более 3 кг/м², что позволяет легко монтировать его на любую поверхность, не утяжеляя конструкцию. А гибкость позволит ложиться на поверхность со сложной геометрией — подойдёт для радиусных стен, лестничных площадок или колонн любой формы.</p>
+          </div></div>
+        </div>
+        <div class="pacc__it">
+          <button class="pacc__head {{fqc2}}" type="button" aria-expanded="{{fqe2}}" onClick="{{fqt2}}"><span>Подходит ли каменный шпон для внешней отделки в Узбекистане?</span><span class="pacc__ic" aria-hidden="true"></span></button>
+          <div class="faq__body {{fqc2}}"><div>
+            <p>Каменный шпон родом из жарких стран, где температура воздуха может достигать 60 °С, поэтому можно смело говорить о его стойкости в нашем регионе. Многолетняя практика установки материала в холодных странах также проверила материал на низкую температуру.</p>
+            <p>Каменный шпон Rock Stone не боится воды, огня и выдерживает перепады температуры — это инновационный материал, который завоевал сердца многих архитекторов и дизайнеров.</p>
+          </div></div>
+        </div>
+        <div class="pacc__it">
+          <button class="pacc__head {{fqc3}}" type="button" aria-expanded="{{fqe3}}" onClick="{{fqt3}}"><span>Какие виды каменного шпона существуют?</span><span class="pacc__ic" aria-hidden="true"></span></button>
+          <div class="faq__body {{fqc3}}"><div>
+            <p><b>Classic, или каменный</b> — характеризуется повышенным прочностным показателем и толстым внутренним слоем. В состав материала входит сланец, подложка и стекловолокно. Применяется как для облицовки фасада зданий, так и для внутренних работ.</p>
+            <p><b>Eco Stone</b> — ультратонкий каменный шпон на тканевой основе. Характеризуется отличной гибкостью и тонкостью покрытия. Применяется при облицовке стен и перегородок, а также мебельного фасада и при оформлении деталей интерьера.</p>
+            <p><b>Translucent</b> — прозрачный, или, как его ещё называют, светопропускающий каменный шпон с прозрачным покрытием. Он нашёл применение при оформлении помещений с различными подсветками, при реализации дизайнерских светильников и световых коробов. Материал выглядит ярко и эффектно смотрится, поэтому популярен на мировом рынке. Текстуры можно выбрать в нашем <a href="catalog.html">каталоге</a>.</p>
+          </div></div>
+        </div>
+        <div class="pacc__it">
+          <button class="pacc__head {{fqc4}}" type="button" aria-expanded="{{fqe4}}" onClick="{{fqt4}}"><span>Есть ли доставка каменного шпона Rock Stone?</span><span class="pacc__ic" aria-hidden="true"></span></button>
+          <div class="faq__body {{fqc4}}"><div>
+            <p>В шоуруме можно оформить бесплатную доставку каменного шпона при заказе от 10 м² в городе Ташкент.</p>
+            <p>При региональных отгрузках мы пользуемся междугородними транспортными услугами, которые доставят груз в целости и сохранности. Листы упаковываются в коробку, где может поместиться до 25 шт. Между лицевыми сторонами обязательно укладывается подложка.</p>
+          </div></div>
+        </div>
+        <div class="pacc__it">
+          <button class="pacc__head {{fqc5}}" type="button" aria-expanded="{{fqe5}}" onClick="{{fqt5}}"><span>Насколько легко монтировать каменный шпон?</span><span class="pacc__ic" aria-hidden="true"></span></button>
+          <div class="faq__body {{fqc5}}"><div>
+            <p>Монтаж каменного шпона не сильно отличается от установки керамической плитки, но требуется аккуратность и комбинирование рельефов. При этом сам процесс монтажа и резки заметно легче.</p>
+            <p>Единственным ограничивающим фактором при выборе каменного шпона может быть разве что психологическая новизна материала. Этапы монтажа подробно описаны в <a href="article.html">статье</a>.</p>
+          </div></div>
+        </div>
+        <div class="pacc__it">
+          <button class="pacc__head {{fqc6}}" type="button" aria-expanded="{{fqe6}}" onClick="{{fqt6}}"><span>Как ухаживать за каменным шпоном?</span><span class="pacc__ic" aria-hidden="true"></span></button>
+          <div class="faq__body {{fqc6}}"><div>
+            <p>Каменный шпон не требует особого ухода. Мы предлагаем материал уже с водоотталкивающей пропиткой, которая является дополнительной защитой от пятен и воды. При уборке можно использовать обычную неворсистую тряпку.</p>
+            <p>При монтаже каменного шпона на фасад через 6–7 лет советуем повторить покрытие специальной пропиткой.</p>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background: var(--c-dark); color: var(--c-cream); padding: clamp(48px, 6vw, 84px) 0">
+  <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between">
+    <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-weight: 300; font-size: clamp(30px, 3.4vw, 50px); line-height: 1.15">Готовы обсудить ваш проект?</h2>
+      <p style="margin: 0; font-size: 19px; color: var(--c-on-dark)">Оставьте заявку — подберём камень и рассчитаем стоимость.</p>
+    </div>
+    <button class="btn btn--sand" type="button" onClick="{{openModal}}"><span class="btn__in">Оставить заявку</span><span class="btn__in btn__in--hover" aria-hidden="true">Оставить заявку</span></button>
+  </div>
+</section>
+
+<footer style="background: var(--c-dark-2); color: var(--c-on-dark); padding: 80px 0 0; overflow: hidden; border-top: 1px solid rgba(255,245,232,.12)">
+  <div class="wrap">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 44px; padding-bottom: 60px">
+      <div style="display: flex; flex-direction: column; gap: 18px; align-items: flex-start">
+        <a href="index.html" aria-label="Rock Stone — наверх" style="display: flex; align-items: center; gap: 12px; text-decoration: none"><img src="media/7249ad910afb80faff0b5b6081a5b073.jpg" alt="" style="height: 56px; width: auto"><img src="media/c67a9ad39a5bc7e2d66edd09ac193e4e.jpg" alt="Rock Stone" style="height: 18px; width: auto"></a>
+        <p style="margin: 0; font-size: 16px; line-height: 1.6">Каменный шпон в Ташкенте. Доставка по всему Узбекистану.</p>
+      </div>
+      <nav aria-label="Навигация" style="display: flex; flex-direction: column; gap: 12px; font-size: 17px; align-items: flex-start">
+        <span style="font-size: 13px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--c-sand); margin-bottom: 6px">Навигация</span>
+        <a class="nav-link" href="catalog.html" style="color: var(--c-cream)">Каталог</a>
+        <a class="nav-link" href="gallery.html" style="color: var(--c-cream)">Галерея</a>
+        <a class="nav-link" href="blog.html" style="color: var(--c-cream)">Статьи</a>
+        <a class="nav-link" href="faq.html" style="color: var(--c-cream)">Вопросы и ответы</a>
+        <a class="nav-link" href="video.html" style="color: var(--c-cream)">Видео</a>
+        <a class="nav-link" href="contacts.html" style="color: var(--c-cream)">Контакты</a>
+      </nav>
+      <nav aria-label="Виды камня" style="display: flex; flex-direction: column; gap: 12px; font-size: 17px; align-items: flex-start">
+        <span style="font-size: 13px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--c-sand); margin-bottom: 6px">Виды камня</span>
+        <a class="nav-link" href="catalog.html" style="color: var(--c-cream)">Каменные</a>
+        <a class="nav-link" href="catalog.html" style="color: var(--c-cream)">Прозрачные</a>
+        <a class="nav-link" href="catalog.html" style="color: var(--c-cream)">Ультратонкие</a>
+      </nav>
+      <div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+        <a class="nav-link" href="tel:+998770309911" style="color: var(--c-cream); font-weight: 700; font-size: 24px">+998 77 030-99-11</a>
+        <a class="nav-link" href="tel:+998909809669" style="color: var(--c-cream); font-weight: 700; font-size: 24px">+998 90 980-96-69</a>
+        <span style="display: flex; gap: 10px">
+            <a class="soc" href="#top" aria-label="Telegram"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M21 4L3 11l6 2.2L11 19l3-4 5 4z"></path><path d="M9 13.2L21 4"></path></svg></a>
+            <a class="soc" href="#top" aria-label="Instagram"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17" cy="7" r=".6" fill="currentColor"></circle></svg></a>
+            <a class="soc" href="#top" aria-label="YouTube"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"></rect><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"></path></svg></a>
+          </span>
+      </div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 20px; font-size: 14px; color: #A8927C; padding: 22px 0; border-top: 1px solid rgba(255,245,232,.12)"><span style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px"><span>© Rock Stone, 2026</span><a class="nav-link" href="#top" style="color: inherit">Политика конфиденциальности</a></span><span style="white-space: nowrap">Разработано в <a class="nav-link" href="#top" style="color: var(--c-cream)">WebRock</a></span></div>
+  </div>
+</footer>
+
+<div class="modal {{modalCls}}" role="dialog" aria-modal="true" aria-label="Задать вопрос">
+  <button class="modal__bg" type="button" aria-label="Закрыть" onClick="{{closeModal}}"></button>
+  <form class="modal__card lead-form" novalidate>
+    <button class="modal__x" type="button" aria-label="Закрыть" onClick="{{closeModal}}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 2l12 12M14 2L2 14"></path></svg></button>
+    <div style="display: flex; flex-direction: column; gap: 8px; padding-right: 48px">
+      <h3 style="margin: 0; font-size: 36px; font-weight: 300; line-height: 1.15">{{modalTitle}}</h3>
+      <p style="margin: 0; font-size: 18px; color: var(--c-muted)">Ответим в ближайшее время.</p>
+    </div>
+    <sc-if value="{{hasProduct}}" hint-placeholder-val="{{false}}">
+      <div class="modal__prod">
+        <img src="{{product.img}}" alt="">
+        <span style="display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 20px; font-weight: 700">{{product.name}}</span>
+          <span style="font-size: 16px; color: var(--c-accent)">{{product.price}}</span>
+        </span>
+        <input type="hidden" name="product" value="{{product.name}}">
+      </div>
+    </sc-if>
+    <label class="fl"><input type="text" name="name" autocomplete="name" placeholder=" "><span>Имя</span><em class="fl__err">Укажите имя</em></label>
+      <label class="fl"><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder=" "><span>Телефон</span><em class="fl__err">Введите номер полностью</em></label>
+      <label class="fl fl--area"><textarea name="question" rows="3" placeholder=" "></textarea><span>Ваш вопрос</span></label>
+    <button class="btn btn--dark" type="button" onClick="{{send}}" style="margin-top: 8px"><span class="btn__in">Отправить</span><span class="btn__in btn__in--hover" aria-hidden="true">Отправить</span></button>
+    <p style="margin: 0; font-size: 14px; color: var(--c-muted)">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+      <div class="form-ok" role="status">
+        <span class="form-ok__ic"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8.5l3.2 3.2L13 4.800"></path></svg></span>
+        <span style="font-size: 30px; font-weight: 300; line-height: 1.2">Вопрос отправлен</span>
+        <span style="font-size: 18px; color: var(--c-muted)">Менеджер перезвонит вам в ближайшее время.</span>
+      </div>
+  </form>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"motion":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":2400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { fq: 0, chip: 0, open: 0, cat: 0, type: 0, shop: 0, menu: false, modal: false, product: null, stuck: false, up: false, pre: 'show', layer: 0, clip: 0, scroll: false, outer: false };
+    this.setRoot = (el) => { if (el) this.root = el; };
+  }
+  componentDidMount() {
+    this.root = this.root || document.querySelector('.rs-page');
+    const loop = () => { this.tick(); this.rafId = requestAnimationFrame(loop); };
+    // Фоновое видео: три ролика по очереди. Следующий запускается с начала и проявляется поверх текущего,
+    // текущий останавливается только после перехода — резкого обрыва нет.
+    const play = (v) => { if (!v) return; v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+    setTimeout(() => { const vs = this.root ? this.root.querySelectorAll('.vclip') : []; play(vs[0]); }, 600);
+    this.clipTimer = setInterval(() => {
+      const vs = this.root ? this.root.querySelectorAll('.vclip') : [];
+      if (vs.length < 2) return;
+      const cur = this.state.clip, next = (cur + 1) % vs.length;
+      try { vs[next].currentTime = 0; } catch (e) {}
+      play(vs[next]);
+      this.setState({ clip: next });
+      setTimeout(() => { if (this.state.clip !== cur && vs[cur]) vs[cur].pause(); }, 2300);
+    }, 7000);
+    // Маска телефона: +998 XX XXX-XX-XX. Работает для всех полей type=tel на странице
+    const fmt = (v) => { let d = v.replace(/\D/g, ''); if (d.startsWith('998')) d = d.slice(3); d = d.slice(0, 9);
+      let o = '+998'; if (d.length) o += ' ' + d.slice(0, 2); if (d.length > 2) o += ' ' + d.slice(2, 5); if (d.length > 5) o += '-' + d.slice(5, 7); if (d.length > 7) o += '-' + d.slice(7, 9); return o; };
+    this.onInput = (ev) => { const t = ev.target; if (!t || !t.closest) return; const fl = t.closest('.fl'); if (fl) fl.classList.remove('is-err'); if (t.type === 'tel') t.value = fmt(t.value); };
+    this.onFocusIn = (ev) => { const t = ev.target; if (t && t.type === 'tel' && !t.value) t.value = '+998 '; };
+    this.onFocusOut = (ev) => { const t = ev.target; if (t && t.type === 'tel' && t.value.replace(/\D/g, '') === '998') t.value = ''; };
+    if (this.root) { this.root.addEventListener('input', this.onInput); this.root.addEventListener('focusin', this.onFocusIn); this.root.addEventListener('focusout', this.onFocusOut); }
+    // Прелоадер: держим логотип не меньше 1.6 с и до загрузки страницы (но не дольше 5 с), затем «пролёт» сквозь буквы
+    const t0 = Date.now(); let opened = false;
+    const openPre = () => { if (opened) return; opened = true;
+      setTimeout(() => { this.setState({ pre: 'open' }); setTimeout(() => this.setState({ pre: 'done' }), 3200); }, Math.max(0, 2500 - (Date.now() - t0))); };
+    if (document.readyState === 'complete') openPre(); else window.addEventListener('load', openPre, { once: true });
+    setTimeout(openPre, 5000);
+    loop();
+  }
+  componentWillUnmount() {
+    cancelAnimationFrame(this.rafId);
+    clearInterval(this.clipTimer);
+  }
+  // Где сейчас окно просмотра относительно страницы.
+  // Страница может прокручиваться сама (обычный сайт) или стоять в высоком фрейме,
+  // который прокручивает внешняя оболочка (холст) — тогда берём положение фрейма снаружи.
+  view() {
+    const own = window.innerHeight < 1500 && document.documentElement.scrollHeight > window.innerHeight + 2;
+    if (own) return { v0: 0, vh: window.innerHeight, outer: false };
+    let off = 0, sc = 1, w = window, vh = window.innerHeight;
+    try {
+      while (w.frameElement && w.parent && w.parent !== w) {
+        const fe = w.frameElement, fr = fe.getBoundingClientRect();
+        const s = fr.width / (fe.offsetWidth || fr.width) || 1;
+        off = fr.top + off * s; sc *= s; w = w.parent; vh = w.innerHeight;
+      }
+    } catch (e) {}
+    return { v0: -off / sc, vh: vh / sc, outer: true };
+  }
+  tick() {
+    const root = this.root;
+    if (!root) return;
+    const motion = (this.props.motion ?? true) !== false;
+    const { v0, vh, outer } = this.view();
+    const scroll = motion && vh > 200 && vh < 1500;
+    if (scroll !== this.state.scroll || outer !== this.state.outer) this.setState({ scroll, outer });
+    const key = [Math.round(v0), Math.round(vh), Math.round(window.scrollY), scroll, outer].join('|');
+    if (key === this.lastKey && this.settled > 30) return;
+    this.settled = key === this.lastKey ? (this.settled || 0) + 1 : 0;
+    this.lastKey = key;
+    if (!scroll) return;
+    root.style.setProperty('--vh', Math.round(vh) + 'px');
+    root.style.setProperty('--v0', Math.round(v0) + 'px');
+    // Шапка и кнопка «наверх»: положение окна и направление прокрутки
+    const pos = outer ? Math.max(0, v0) : window.scrollY;
+    root.style.setProperty('--h0', Math.round(pos) + 'px');
+    const last = this.lastPos == null ? pos : this.lastPos;
+    let up = this.state.up;
+    if (pos < last - 2) up = true; else if (pos > last + 2) up = false;
+    if (pos < vh * 0.8) up = false;
+    this.lastPos = pos;
+    const stuck = pos > 40;
+    if (stuck !== this.state.stuck || up !== this.state.up) this.setState({ stuck, up });
+    if (!outer) root.style.setProperty('--hvh', Math.round(vh) + 'px');
+    root.querySelectorAll('[data-parallax]').forEach((el) => {
+      const r = el.parentElement.getBoundingClientRect();
+      const top = r.top - v0;
+      if (top + r.height < -400 || top > vh + 400) return;
+      const d = top + r.height / 2 - vh / 2;
+      el.style.setProperty('--py', (-d * parseFloat(el.dataset.parallax)).toFixed(1) + 'px');
+      if (el.dataset.rot) el.style.setProperty('--rot', (d * parseFloat(el.dataset.rot)).toFixed(2) + 'deg');
+    });
+    root.querySelectorAll('[data-parallax-x]').forEach((el) => {
+      const r = el.parentElement.getBoundingClientRect();
+      const top = r.top - v0;
+      if (top + r.height < -200 || top > vh + 200) return;
+      const d = top + r.height / 2 - vh / 2;
+      el.style.setProperty('--px', (d * parseFloat(el.dataset.parallaxX)).toFixed(1) + 'px');
+    });
+    root.querySelectorAll('[data-anim]:not(.is-in)').forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top - v0 < vh * 0.92) el.classList.add('is-in');
+    });
+    const track = root.querySelector('.types__track');
+    const pane = root.querySelector('.types__pane');
+    if (track && pane) {
+      const r = track.getBoundingClientRect();
+      const span = Math.max(1, r.height - vh);
+      const gone = Math.min(span, Math.max(0, v0 - r.top));
+      pane.style.setProperty('--pin', (outer ? gone : 0).toFixed(1) + 'px');
+      const p = gone / span;
+      const bar = root.querySelector('.types__bar');
+      if (bar) bar.style.setProperty('--tp', p.toFixed(3));
+      const idx = Math.min(2, Math.floor(p * 3));
+      if (idx !== this.state.type) this.setState({ type: idx });
+    }
+  }
+  renderVals() {
+    const motion = this.props.motion ?? true;
+    const B = (id) => 'media/' + id + '.jpg';
+    const typeData = [
+      { short: 'Каменные', title: 'Каменные', text: 'Классика: срез натурального сланца с глубокой живой фактурой. Для акцентных стен, каминных зон, изголовий и фасадов.', specs: ['Толщина 2–3 мм', 'Стены, камины, фасады', 'Матовая фактура'], cta: 'Каменные в каталоге', bg: 'media/7234c0812e1a911be756691a1c0dd006.jpg', alt: 'Зал ресторана со стенами из каменного шпона', inset: 'media/f3bb4bd712ea5c2b44a1b8f4e8d662c6.jpg', insetAlt: 'Панно из каменного шпона с подсветкой' },
+      { short: 'Прозрачные', title: 'Прозрачные', text: 'Пропускают свет: с подсветкой камень светится изнутри. Для барных стоек, панно, ниш и светильников.', specs: ['Светопропускающая основа', 'Подсветка LED', 'Стойки, панно, ниши'], cta: 'Прозрачные в каталоге', bg: 'media/bc75653fb4207fe64a40e7eca64d9265.jpg', alt: 'Стойка из прозрачного каменного шпона с подсветкой в холле', inset: 'media/1feea856423c6b86492ccecc54078432.jpg', insetAlt: 'Портал из светящегося каменного шпона' },
+      { short: 'Ультратонкие', title: 'Ультратонкие на тканевой основе', text: 'Самый гибкий формат: камень на ткани повторяет радиус колонны, арки или мебельного фасада.', specs: ['Тканевая основа', 'Гнётся по радиусу', 'Колонны, арки, мебель'], cta: 'Ультратонкие в каталоге', bg: 'media/35937bc638585d98f9512c5193d1bfb7.jpg', alt: 'Радиусная стойка, облицованная гибким каменным шпоном', inset: 'media/895fe3999341379d7eb7c38fc8c61b55.jpg', insetAlt: 'Колонна, обёрнутая каменным шпоном' }
+    ];
+    const types = typeData.map((t, i) => ({ ...t, n: '0' + (i + 1), cls: this.state.type === i ? 'is-active' : '', dot: this.state.type === i ? 'is-on' : '' }));
+    const catalog = [
+      { label: 'Каменные', gen: 'каменные', note: 'Каменные — самая большая коллекция: от светлого песчаника до графитового сланца.', items: [['Ocean black', '340 200 сум', 'f96491d857051be423a54cdcebb3bf80'], ['Silver galaxy', '340 000 сум', '9949e4bd83d917a95a9e54aad7866e60'], ['Autumn rustic', '340 000 сум', '6b7d55444c5f88c1813fede18018d15d'], ['California gold', '340 000 сум', '486cf314ea9768d352431ed3ae78022f']] },
+      { label: 'Прозрачные', gen: 'прозрачные', note: 'Прозрачные листы раскрываются с подсветкой — посмотрите, как они светятся.', items: [['Magic onix', '365 000 сум', 'f1346691a47fb08d84d0faef76f5f306'], ['Rainbow', '450 000 сум', '34b2e25cee41b89608df9946be2d361b'], ['Burning Forest', '340 000 сум', '18758e2f0dd8f5788140b79c07575755'], ['Autumn cream', '340 000 сум', '6287109591d2887b5dfdf625b31a4b1a']] },
+      { label: 'Ультратонкие', gen: 'ультратонкие', note: 'Ультратонкие на тканевой основе — для колонн, арок и мебели сложной формы.', items: [['Artic White', '365 000 сум', '15c8948db2726c4e61e8a09b594e0d2c'], ['Platinum Grey', '546 000 сум', '14fbf8a34180c7f70e8288f46039b622'], ['Cosmos', '546 000 сум', 'ad1762fcce5c9f5357063519f9c7f121'], ['Pearl Green', '546 000 сум', '6be51a84ff03a27f3f975caf5fe168f9']] }
+    ];
+    const cat = this.state.cat;
+    const tabs = catalog.map((c, i) => ({ label: c.label, cls: cat === i ? 'is-on' : '', sel: cat === i ? 'true' : 'false', pick: () => this.setState({ cat: i }) }));
+    const prods = catalog[cat].items.map((p) => ({ name: p[0], price: 'от ' + p[1], img: B(p[2]), alt: 'Каменный шпон ' + p[0], cls: 'prod--c' + cat, order: (e) => openModal(e, { name: p[0], price: 'от ' + p[1], img: B(p[2]) }) }));
+    const chips = ['Интерьер', 'Фасад', 'Мебель', 'Декор', 'Другое'].map((label, i) => {
+      const on = this.state.chip === i;
+      return { label, bg: on ? '#3B2C23' : 'transparent', fg: on ? '#FFF5E8' : '#2E221B', bd: on ? '#3B2C23' : '#8F6C44', pick: () => this.setState({ chip: i }) };
+    });
+    const faqData = [
+      { q: 'Где выбрать и купить каменный шпон в Ташкенте?', a: 'В наших шоурумах представлены все текстуры в полном размере: можно выбрать камень, посмотреть примеры раскладки на стене и получить консультацию.' },
+      { q: 'Что такое каменный шпон?', a: '[Ответ из текущего раздела FAQ]' },
+      { q: 'Подходит ли он для фасадов в Узбекистане?', a: '[Ответ из текущего раздела FAQ]' },
+      { q: 'Насколько легко его монтировать?', a: '[Ответ из текущего раздела FAQ]' },
+      { q: 'Есть ли доставка?', a: '[Ответ из текущего раздела FAQ]' },
+      { q: 'Как ухаживать за каменным шпоном?', a: '[Ответ из текущего раздела FAQ]' }
+    ];
+    const faq = faqData.map((f, i) => {
+      const open = this.state.open === i;
+      return { q: f.q, a: f.a, open, bodyCls: open ? 'is-open' : '', cls: open ? 'faq__icon--open' : '', toggle: () => this.setState({ open: open ? -1 : i }) };
+    });
+    const uses = [
+      { n: '01', title: 'Спальни и гостиные', text: 'Акцентная стена или изголовье с мягкой подсветкой.', img: B('23bf0d58392516808375ab15323b1aaf'), alt: 'Изголовье кровати из каменного шпона' },
+      { n: '02', title: 'Камины и лестницы', text: 'Порталы, колонны и лестничные холлы без тяжёлой кладки.', img: B('fae405a16c5a8bf8b79a8f09b2477a50'), alt: 'Лестница вдоль стены из каменного шпона' },
+      { n: '03', title: 'Мебель и стойки', text: 'Барные стойки, ресепшн, фасады кухонь и шкафов.', img: B('4fe587ff971872086a153d0650e24705'), alt: 'Барная стойка с отделкой из каменного шпона' },
+      { n: '04', title: 'Фасады', text: 'Облицовка домов и коммерческих зданий без нагрузки на стены.', img: B('67116b8c3febbe53b918a49aaf8efdc4'), alt: 'Современный фасад, облицованный каменным шпоном' }
+    ];
+    const G = (id, cls, area, alt, pos) => ({ img: 'media/' + id + '.jpg', cls, area, alt, pos: pos || '50% 50%' });
+    const gallery = [
+      G('90d46f763a08680f1291b0d1ef4628f6', 'is-big', '1 / 1 / 3 / 3', 'Зал с подсвеченными панелями из каменного шпона'),
+      G('c559ef077aa872bb79e995d272ad2dc7', 'is-tall', '1 / 3 / 3 / 4', 'Стойка ресепшн из прозрачного каменного шпона'),
+      G('75bf500831afcaebd5422a4a51d1935f', 'is-tall', '1 / 4 / 3 / 5', 'Столовая с радиусной стеной из каменного шпона'),
+      G('643e69dfdb4cae580218182f0b27317e', 'is-wide', '3 / 2 / 4 / 4', 'Лаунж-зона со стеной из каменного шпона'),
+      G('b773123247702c0065e5f2bf3f752201', 'is-tall', '3 / 1 / 5 / 2', 'Коридор со стенами из каменного шпона'),
+      G('76678426267ed308edb109cbed74ac9c', 'is-tall', '3 / 4 / 5 / 5', 'Столовая с панно из светлого каменного шпона'),
+      G('733610785fc7b3cbd71e0d9ca55ac0e0', 'is-tall', '4 / 2 / 6 / 3', 'Спальня с изголовьем из тёмного каменного шпона'),
+      G('49765c755d2e636132ad3a02692f7fb9', 'is-tall', '4 / 3 / 6 / 4', 'Лестничный холл с подсвеченными панелями из каменного шпона'),
+      G('b0855458ac918a1528ebbdd813f8c246', '', '5 / 1 / 6 / 2', 'Шкаф с фасадами из каменного шпона'),
+      G('0ac6ec2cb5ccbd5a8c39d331fbd8f3a3', '', '5 / 4 / 6 / 5', 'Входная дверь, облицованная каменным шпоном'),
+      G('35937bc638585d98f9512c5193d1bfb7', 'is-wide', '6 / 1 / 7 / 3', 'Радиусная стойка, облицованная каменным шпоном'),
+      G('7234c0812e1a911be756691a1c0dd006', 'is-wide', '6 / 3 / 7 / 5', 'Зал ресторана со стенами из каменного шпона'),
+      G('1feea856423c6b86492ccecc54078432', 'is-tall', '7 / 1 / 9 / 2', 'Портал из прозрачного каменного шпона с подсветкой'),
+      G('bc75653fb4207fe64a40e7eca64d9265', 'is-wide', '7 / 2 / 8 / 4', 'Стойка ресепшн из каменного шпона с подсветкой'),
+      G('895fe3999341379d7eb7c38fc8c61b55', 'is-tall', '7 / 4 / 9 / 5', 'Колонна, облицованная прозрачным каменным шпоном'),
+      G('5836ea2213f363c1dccc900e758403e6', 'is-wide', '8 / 2 / 9 / 4', 'Панно из каменного шпона с подсветкой')
+    ];
+    const benefits = [
+      { n: '01', t: 'Натуральный камень', d: 'Срез настоящей породы — рисунок каждого листа уникален.' },
+      { n: '02', t: 'Тонкий и лёгкий', d: 'Несколько миллиметров толщины: не нагружает стены и мебель.' },
+      { n: '03', t: 'Простой монтаж', d: 'Клеится на любую ровную поверхность, можно своими силами.' },
+      { n: '04', t: 'Гнётся', d: 'Повторяет радиус колонн, арок и мебельных фасадов.' },
+      { n: '05', t: 'Износостойкий', d: 'Устойчив к повреждениям и годами сохраняет вид.' },
+      { n: '06', t: 'Безопасный', d: 'Экологичный материал для жилых и общественных пространств.' }
+    ];
+    const layerIdx = this.state.layer;
+    const layers = [
+      { n: '01', t: 'Натуральный камень', d: 'лицевой слой', text: 'Тонкий срез настоящей горной породы. Он даёт фактуру и рисунок, которые не повторяются ни на одном листе.' },
+      { n: '02', t: 'Полимерная смола', d: 'связующий слой', text: 'Скрепляет камень с основой и не даёт ему крошиться при изгибе и резке.' },
+      { n: '03', t: 'Стекловолокно', d: 'армирующая сетка', text: 'Держит форму листа: делает его прочным на разрыв и при этом гибким.' },
+      { n: '04', t: 'Полимерная смола', d: 'обратная сторона', text: 'Закрывает волокно и даёт ровную поверхность под клей.' }
+    ].map((l, i) => ({ ...l, cls: layerIdx === i ? 'is-on' : '', sel: layerIdx === i ? 'true' : 'false', pick: () => { if (this.state.layer !== i) this.setState({ layer: i }); } }));
+    const fanEdge = ['#3A3937', '#14100F', '#B9B5A9', '#0B0908'];
+    const fan = [0, 1, 2, 3].map((i) => {
+      let rot = -9 * i;
+      if (i > layerIdx) rot -= 4;
+      if (i === layerIdx) rot += i === 0 ? 4 : -3;
+      return { cls: layers[i].cls, rot: rot.toFixed(1), pick: layers[i].pick, edge: fanEdge[i] };
+    });
+    const steps = [
+      { n: '01', t: 'Заявка или визит', d: 'Оставьте заявку, напишите в Telegram или приходите в шоурум.', img: 'media/a9e2e52b740fa1169cb0df9606ac5209.jpg', alt: 'Спальня с панелями из каменного шпона' },
+      { n: '02', t: 'Подбор текстуры', d: 'Покажем образцы и примеры раскладки под ваш интерьер.', img: 'media/f3bb4bd712ea5c2b44a1b8f4e8d662c6.jpg', alt: 'Стена с панно из каменного шпона и подсветкой' },
+      { n: '03', t: 'Расчёт за день', d: 'Посчитаем количество листов и стоимость в течение дня.', img: 'media/b000f8d21830581d0105d18abf562284.jpg', alt: 'Гостиная со стеной из светлого каменного шпона' },
+      { n: '04', t: 'Доставка', d: 'По Ташкенту и всему Узбекистану. [Монтаж — уточнить]', img: 'media/cbaa65117a469d79bd6382d2bc402dfd.jpg', alt: 'Светильник из прозрачного каменного шпона' }
+    ];
+    const compare = [
+      { k: 'Натуральная порода', a: 'Да', b: 'Да', c: 'Нет' },
+      { k: 'Нагрузка на стену', a: 'Минимальная', b: 'Высокая', c: 'Средняя' },
+      { k: 'Монтаж', a: 'На клей', b: 'Раствор, мастер', c: 'Клей или раствор' },
+      { k: 'Гнётся по радиусу', a: 'Да', b: 'Нет', c: 'Нет' },
+      { k: 'Подсветка насквозь', a: 'Да, прозрачные', b: 'Нет', c: 'Нет' }
+    ];
+    const reviews = [
+      { i: 'А', place: 'ТЦ Chuqursoy' }, { i: 'Д', place: 'СГ Pavilion' }, { i: 'Н', place: 'ТЦ Chuqursoy' },
+      { i: 'Ш', place: 'Офис-склад' }, { i: 'М', place: 'СГ Pavilion' }, { i: 'Ж', place: 'ТЦ Chuqursoy' }
+    ];
+    const shopData = [
+      { name: 'ТЦ Chuqursoy', addr: 'ул. Уста Ширин, 125/16, маг. 3-114', x: 33.78, y: 27.34, ll: '41.355696,69.244746' },
+      { name: 'СГ Pavilion', addr: 'ул. Тимура Малика, 3А, маг. 152, 154', x: 63.38, y: 28.28, ll: '41.353837,69.34878' },
+      { name: 'Офис-склад', addr: 'Яккасарайский р-н, ул. Кушбеги, 6 блок, 3 этаж', x: 35.29, y: 68.22, ll: '41.274721,69.250053' }
+    ];
+    const shopIdx = this.state.shop;
+    const shops = shopData.map((sh, i) => ({ ...sh, route: 'https://yandex.uz/maps/?rtext=~' + sh.ll + '&rtt=auto', n: i + 1, cls: shopIdx === i ? 'is-on' : '', sel: shopIdx === i ? 'true' : 'false', pick: () => this.setState({ shop: i }) }));
+    const articles = [
+      { tag: 'Монтаж', date: '12 ноября 2026', t: 'Как клеить каменный шпон: пошагово', img: B('a9e2e52b740fa1169cb0df9606ac5209') },
+      { tag: 'Идеи', date: '28 октября 2026', t: 'Каменный шпон в спальне: 7 приёмов', img: B('b000f8d21830581d0105d18abf562284') },
+      { tag: 'Выбор', date: '9 октября 2026', t: 'Прозрачный шпон и подсветка: что учесть', img: B('cbaa65117a469d79bd6382d2bc402dfd') }
+    ];
+    const cmp = [
+      { name: 'Каменный шпон', top: true, cls: 'cmp__card--top', rows: [['Натуральный камень', 'Да', 100], ['Лёгкость', 'Почти не нагружает стену', 100], ['Простота монтажа', 'На клей', 95], ['Гибкость', 'Гнётся по радиусу', 100], ['Подсветка насквозь', 'Да, прозрачные', 100]] },
+      { name: 'Каменная плитка', top: false, cls: '', rows: [['Натуральный камень', 'Да', 100], ['Лёгкость', 'Тяжёлая', 18], ['Простота монтажа', 'Раствор, нужен мастер', 35], ['Гибкость', 'Не гнётся', 0], ['Подсветка насквозь', 'Нет', 0]] },
+      { name: 'Искусственный камень', top: false, cls: '', rows: [['Натуральный камень', 'Нет', 0], ['Лёгкость', 'Средняя нагрузка', 55], ['Простота монтажа', 'Клей или раствор', 60], ['Гибкость', 'Не гнётся', 0], ['Подсветка насквозь', 'Нет', 0]] }
+    ].map((c) => ({ ...c, rows: c.rows.map((r) => ({ k: r[0], v: r[1], w: r[2] })) }));
+    const openModal = (e, product) => {
+      if (e && e.preventDefault) e.preventDefault();
+      const mf = this.root && this.root.querySelector('.modal__card');
+      if (mf) { mf.classList.remove('is-sent'); mf.querySelectorAll('.fl.is-err').forEach((el) => el.classList.remove('is-err')); }
+      const root = this.root;
+      // На холсте без прокрутки показываем попап рядом с кнопкой, а не в начале страницы
+      if (root && !this.state.scroll && e && e.currentTarget) {
+        const r = e.currentTarget.getBoundingClientRect();
+        root.style.setProperty('--v0', Math.max(0, Math.round(r.top + window.scrollY - 520)) + 'px');
+      }
+      this.setState({ modal: true, product: product && product.name ? product : null });
+    };
+    const rootCls = (this.state.scroll && motion ? "is-scroll" : "") + (this.state.outer ? " is-pinjs" : "") + (motion ? "" : " no-motion");
+    return {
+      fqc0: this.state.fq === 0 ? 'is-open' : '', fqe0: this.state.fq === 0 ? 'true' : 'false', fqt0: () => this.setState({ fq: this.state.fq === 0 ? -1 : 0 }), fqc1: this.state.fq === 1 ? 'is-open' : '', fqe1: this.state.fq === 1 ? 'true' : 'false', fqt1: () => this.setState({ fq: this.state.fq === 1 ? -1 : 1 }), fqc2: this.state.fq === 2 ? 'is-open' : '', fqe2: this.state.fq === 2 ? 'true' : 'false', fqt2: () => this.setState({ fq: this.state.fq === 2 ? -1 : 2 }), fqc3: this.state.fq === 3 ? 'is-open' : '', fqe3: this.state.fq === 3 ? 'true' : 'false', fqt3: () => this.setState({ fq: this.state.fq === 3 ? -1 : 3 }), fqc4: this.state.fq === 4 ? 'is-open' : '', fqe4: this.state.fq === 4 ? 'true' : 'false', fqt4: () => this.setState({ fq: this.state.fq === 4 ? -1 : 4 }), fqc5: this.state.fq === 5 ? 'is-open' : '', fqe5: this.state.fq === 5 ? 'true' : 'false', fqt5: () => this.setState({ fq: this.state.fq === 5 ? -1 : 5 }), fqc6: this.state.fq === 6 ? 'is-open' : '', fqe6: this.state.fq === 6 ? 'true' : 'false', fqt6: () => this.setState({ fq: this.state.fq === 6 ? -1 : 6 }),
+      rootCls, setRoot: this.setRoot, types, tabs, prods, chips, faq, uses, gallery, benefits, layers, steps, compare, reviews, shops, articles,
+      reviewTracks: [{ items: reviews }, { items: reviews }],
+      clip0: this.state.clip === 0 ? 'is-on' : '', clip1: this.state.clip === 1 ? 'is-on' : '', clip2: this.state.clip === 2 ? 'is-on' : '',
+      fan0: fan[0], fan1: fan[1], fan2: fan[2], fan3: fan[3], cmp, openModal, closeModal: () => { this.setState({ modal: false }); setTimeout(() => { const f = this.root && this.root.querySelector('.modal__card'); if (f) { f.querySelectorAll('.fl.is-err').forEach((el) => el.classList.remove('is-err')); if (f.classList.contains('is-sent')) { f.classList.remove('is-sent'); f.querySelectorAll('input[name="name"],input[name="phone"]').forEach((i) => { i.value = ''; }); } } }, 500); }, modalCls: this.state.modal ? 'is-open' : '', hasProduct: !!this.state.product, product: this.state.product || { name: '', price: '', img: '' }, modalTitle: 'Задать вопрос',
+      mapX: shopData[shopIdx].x, mapY: shopData[shopIdx].y, yes: true,
+      send: (e) => {
+        // Макет: данные никуда не уходят, показываем только проверку и экран успеха
+        const form = e.currentTarget.closest('form'); if (!form) return;
+        const name = form.querySelector('input[name="name"]'), tel = form.querySelector('input[name="phone"]');
+        const okN = name.value.trim().length >= 2, okT = tel.value.replace(/\D/g, '').length === 12;
+        name.closest('.fl').classList.toggle('is-err', !okN); tel.closest('.fl').classList.toggle('is-err', !okT);
+        if (!okN) name.focus(); else if (!okT) tel.focus(); else form.classList.add('is-sent');
+      },
+      consult: (e) => { if (this.state.menu) this.setState({ menu: false }); openModal(e); }, preCls: this.state.pre === 'open' ? 'is-open' : this.state.pre === 'done' ? 'is-done' : '', hdrCls: 'is-stuck', topCls: this.state.up && !this.state.menu && !this.state.modal ? 'is-on' : '',
+      toTop: () => { try { window.scrollTo({ top: 0, behavior: 'smooth' }); if (this.root) this.root.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} },
+      menuCls: this.state.menu ? 'is-open' : '', openMenu: () => this.setState({ menu: true }), closeMenu: () => this.setState({ menu: false }),
+      catNote: catalog[cat].note, catCta: 'Все ' + catalog[cat].gen + ' в каталоге', stars: [1, 2, 3, 4, 5]
+    };
+  }
+}
+</script>
+</body>
+</html>
