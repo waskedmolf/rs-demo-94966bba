@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rock Stone — каменный шпон в Ташкенте</title>
 <meta name="robots" content="noindex, nofollow">
-<script src="./support.js?v=mx31vpun"></script>
+<script src="./support.js?v=mx34fag5"></script>
 </head>
 <body>
 <x-dc>
@@ -643,7 +643,9 @@ a,button{transition:color var(--dur) var(--ease)}
 /* Меню: «Каталог» выделен цветом и стрелкой */
 .menu .menu__link--hl{color:var(--c-sand)}
 .menu .menu__link--hl svg{display:inline-block;vertical-align:middle;position:relative;top:-.06em;margin-left:.45em;width:.62em;height:.62em;transition:transform var(--dur) var(--ease)}
-.menu .menu__link--hl:hover{color:#fff}
+/* сдвиг пункта при наведении — без изменения ширины колонки, чтобы соседняя колонка не двигалась */
+.menu .menu__link:hover{padding-left:0;transform:translateX(14px)}
+.menu .menu__link--hl:hover{color:#fff;transform:none}
 .menu .menu__link--hl:hover svg{transform:translateX(8px)}
 /* Карта: точка показана крупно; при смене адреса карта отдаляется до общего плана, затем приближается к новой точке */
 .map__canvas{transition:transform 1.15s cubic-bezier(.6,0,.2,1)}
@@ -674,6 +676,9 @@ a,button{transition:color var(--dur) var(--ease)}
 .map__btn{display:inline-flex;align-items:center;height:42px;padding:0 18px;border-radius:2px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 6px 18px -8px rgba(36,26,20,.5);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--c-ink);text-decoration:none;transition:background var(--dur) var(--ease),color var(--dur) var(--ease)}
 .map__btn:hover{background:var(--c-dark);color:#fff}
 @media (max-width:640px){.map__links{left:10px;right:10px;bottom:10px}.map__btn{flex:1 1 auto;justify-content:center;height:40px;padding:0 10px;font-size:10px;letter-spacing:.1em}}
+/* Соседние светлые секции: один отступ между ними (около 200px), а не два подряд */
+.sec:not(.px)+.sec:not(.px){padding-top:0}
+.sec:not(.px)+.fan-sec{padding-top:0!important;align-items:flex-start}
 /* Шаги без фото: крупная цифра, тонкая линия, свободные отступы */
 .steps{gap:0 48px}
 .step{padding:0 0 8px}
@@ -921,7 +926,7 @@ a,button{transition:color var(--dur) var(--ease)}
   </div>
 </section>
 
-<section id="projects" class="sec sec--tint">
+<section id="projects" class="sec sec--tint" style="padding-top: 0">
   <div class="wrap">
     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px; margin-bottom: 88px">
       <div style="display: flex; flex-direction: column; gap: 22px; max-width: 760px">
