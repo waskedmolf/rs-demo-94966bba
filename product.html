@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rock Stone — карточка товара</title>
 <meta name="robots" content="noindex, nofollow">
-<script src="./support.js?v=mx35p35z"></script>
+<script src="./support.js?v=mx38b9ww"></script>
 </head>
 <body>
 <x-dc>
@@ -686,6 +686,13 @@ a,button{transition:color var(--dur) var(--ease)}
 @keyframes introUp{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
 .intro{animation:introUp 1.25s var(--ease) both;animation-delay:.15s}
 .intro--1{animation-delay:.3s}.intro--2{animation-delay:.45s}.intro--3{animation-delay:.6s}.intro--4{animation-delay:.75s}.intro--5{animation-delay:.9s}
+/* Полоса заявки перед подвалом: светлый акцентный фон, текст по центру, тёмная кнопка */
+.cta{background:var(--c-sand);color:var(--c-dark-2);padding:clamp(64px,7vw,116px) 0;text-align:center}
+.cta__in{display:flex;flex-direction:column;align-items:center;gap:30px}
+.cta__txt{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:100%}
+@media (min-width:861px){.cta h2{white-space:nowrap}}
+.rs-page .cta p{color:var(--c-dark);font-size:18px!important}
+.cta .btn--dark{background:var(--c-dark-2);--bf:#fff;--bc:var(--c-dark-2)}
 /* Шаги без фото: крупная цифра, тонкая линия, свободные отступы */
 .steps{gap:0 48px}
 .step{padding:0 0 8px}
@@ -985,17 +992,17 @@ a,button{transition:color var(--dur) var(--ease)}
   </div>
 </section>
 
-<section style="background: var(--c-dark); color: var(--c-cream); padding: clamp(48px, 6vw, 84px) 0">
-  <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between">
-    <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<section class="cta">
+  <div class="wrap cta__in">
+    <div class="cta__txt">
       <h2 style="margin: 0; font-weight: 300; font-size: clamp(30px, 3.4vw, 50px); line-height: 1.15">Готовы обсудить ваш проект?</h2>
-      <p style="margin: 0; font-size: 19px; color: var(--c-on-dark)">Оставьте заявку — подберём камень и рассчитаем стоимость.</p>
+      <p style="margin: 0">Оставьте заявку — подберём камень и рассчитаем стоимость.</p>
     </div>
-    <button class="btn btn--sand" type="button" onClick="{{openModal}}"><span class="btn__in">Оставить заявку</span><span class="btn__in btn__in--hover" aria-hidden="true">Оставить заявку</span></button>
+    <button class="btn btn--dark" type="button" onClick="{{openModal}}"><span class="btn__in">Оставить заявку</span><span class="btn__in btn__in--hover" aria-hidden="true">Оставить заявку</span></button>
   </div>
 </section>
 
-<footer style="background: var(--c-dark-2); color: var(--c-on-dark); padding: 80px 0 0; overflow: hidden; border-top: 1px solid rgba(255,245,232,.12)">
+<footer style="background: #19130e; color: var(--c-on-dark); padding: 80px 0 0; overflow: hidden">
   <div class="wrap">
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 44px; padding-bottom: 60px">
       <div style="display: flex; flex-direction: column; gap: 18px; align-items: flex-start">
