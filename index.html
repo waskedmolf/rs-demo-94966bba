@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rock Stone — каменный шпон в Ташкенте</title>
 <meta name="robots" content="noindex, nofollow">
-<script src="./support.js?v=mx38b9ww"></script>
+<script src="./support.js?v=mx4f71ab"></script>
 </head>
 <body>
 <x-dc>
@@ -481,8 +481,12 @@ div.shop{cursor:pointer;box-sizing:border-box}
 .step__num{font-size:15px;font-weight:700;letter-spacing:.2em;color:var(--c-bronze);padding-bottom:18px;border-bottom:1px solid var(--c-line)}
 .step:hover .step__num{transform:none}
 /* Вопросы: фото под заголовком */
-.faq__ph{width:100%;max-width:460px;aspect-ratio:4/5;overflow:hidden;margin-top:28px}
-.faq__ph img{display:block;width:100%;height:100%;object-fit:cover}
+.faqg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,96px);align-items:stretch}
+.faqg__text{min-width:0;display:flex;flex-direction:column;gap:clamp(28px,3vw,48px)}
+.faqg__list{border-top:1px solid var(--c-line)}
+.faq__ph{position:relative;min-width:0;min-height:520px;overflow:hidden}
+.faq__ph img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:1024px){.faqg{grid-template-columns:minmax(0,1fr)}.faq__ph{min-height:0;aspect-ratio:4/3}}
 /* Сравнение и шоурумы на белом */
 .cmp{gap:24px}
 .cmp__card{background:var(--c-tint);padding:40px}
@@ -679,7 +683,9 @@ a,button{transition:color var(--dur) var(--ease)}
 @media (max-width:640px){.map__links{left:10px;right:10px;bottom:10px}.map__btn{flex:1 1 auto;justify-content:center;height:40px;padding:0 10px;font-size:10px;letter-spacing:.1em}}
 /* Соседние светлые секции: один отступ между ними (около 200px), а не два подряд */
 .sec:not(.px)+.sec:not(.px){padding-top:0}
-.sec:not(.px)+.fan-sec{padding-top:0!important;align-items:flex-start}
+.sec:not(.px)+.fan-sec{--fpb:clamp(64px,11vw,210px);padding:0 0 var(--fpb)!important;align-items:center;min-height:clamp(470px,41vw,780px)}
+.fan-sec .fan-wrap{height:auto;top:0;bottom:var(--fpb)}
+@media (min-width:1025px){.sec:not(.px)+.fan-sec{margin-top:clamp(-110px,-6vw,-60px)}}
 /* Телефоны в меню — шрифтом текста (Manrope), как в подвале */
 .rs-page .menu__side a[href^="tel:"]{font-family:var(--f-text)!important;font-weight:500!important;font-size:28px!important;letter-spacing:0;line-height:1.35}
 /* Появление верхнего блока при открытии внутренних страниц: элементы поднимаются и проявляются по очереди */
@@ -693,6 +699,29 @@ a,button{transition:color var(--dur) var(--ease)}
 @media (min-width:861px){.cta h2{white-space:nowrap}}
 .rs-page .cta p{color:var(--c-dark);font-size:18px!important}
 .cta .btn--dark{background:var(--c-dark-2);--bf:#fff;--bc:var(--c-dark-2)}
+/* Состав каменного шпона: объёмные листы с изгибом (текстуры камня и стекловолокна — из файла клиента) */
+.fan-wrap .sh3{position:absolute;inset:0;transform:scaleX(-1)}
+.sh3{--fw:21em;--s:1.2em;--tl:9.5em;--tw:42.5em;--d:26em;font-size:clamp(9px,1.26vw,25px);perspective:150em;perspective-origin:42% 30%;pointer-events:none}
+.sh3__plane{position:absolute;left:24%;top:76%;width:var(--fw);height:var(--d);margin:calc(var(--d) / -2) 0 0 calc(var(--tw) / -2);transform:rotateX(62deg) rotateZ(-20deg);transform-style:preserve-3d}
+.sh3__shadow{position:absolute;left:1em;top:2.5em;width:calc(var(--fw) + 9em);height:100%;background:rgba(46,34,27,.34);filter:blur(1.8em);transform:translateZ(-1.9em)}
+.sh3__sheet{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:auto;cursor:pointer;--bend:12;--dim:.22}
+.sh3__sheet--0{--tx:url(media/9b31a3a8903c63eabc00860b4cf062a0.jpg);transform:translate3d(0,0,0)}
+.sh3__sheet--1{--tx:linear-gradient(100deg,#6b402c 0%,#58321f 45%,#4a2a1b 100%);--under:.1;transform:translate3d(.9em,.7em,-.4em)}
+.sh3__sheet--2{--tx:url(media/e8eb01bef604b6ae9518d8208be17446.jpg);--under:.08;transform:translate3d(1.8em,1.4em,-.8em)}
+.sh3__sheet--3{--tx:linear-gradient(100deg,#4b4947 0%,#3a3836 45%,#2b2a29 100%);--under:.12;transform:translate3d(2.7em,2.1em,-1.2em)}
+@property --shade{syntax:'<number>';inherits:false;initial-value:0}
+.sh3__tx{background-image:linear-gradient(rgb(20 14 10 / var(--shade)),rgb(20 14 10 / var(--shade))),var(--tx);background-size:100% 100%,var(--tw) 100%;background-repeat:repeat,no-repeat;box-shadow:inset 0 -1px 0 rgba(255,255,255,.2),inset 0 1px 0 rgba(0,0,0,.18);transition:--shade 1.5s cubic-bezier(.3,.7,.2,1)}
+.sh3__flat{position:absolute;inset:0;background-position:0 0;transform:translateZ(0);will-change:transform;--shade:calc(var(--dim) + var(--under,0))}
+.sh3__seg,.sh3__tail{will-change:transform;position:absolute;left:100%;top:0;height:100%;transform-origin:0 50%;transform-style:preserve-3d;backface-visibility:visible}
+.sh3__seg{width:calc(var(--s) + 1px);margin-left:-1px;background-position:calc(-1 * (var(--fw) + var(--k) * var(--s))) 0;transform:rotateY(calc(var(--bend) * -.1deg));--shade:calc(var(--dim) + var(--under,0) + var(--bend) * var(--k) * .00016);transition:transform 1.5s cubic-bezier(.3,.7,.2,1) calc(var(--k) * 28ms),--shade 1.5s cubic-bezier(.3,.7,.2,1) 0s}
+.sh3__tail{width:var(--tl);margin-left:-1px;background-position:calc(-1 * (var(--fw) + 10 * var(--s))) 0;--shade:calc(var(--dim) + var(--under,0) + var(--bend) * .0016)}
+.sh3 .k0{--k:0}.sh3 .k1{--k:1}.sh3 .k2{--k:2}.sh3 .k3{--k:3}.sh3 .k4{--k:4}.sh3 .k5{--k:5}.sh3 .k6{--k:6}.sh3 .k7{--k:7}.sh3 .k8{--k:8}.sh3 .k9{--k:9}
+/* какой лист насколько отогнут: выбранный и всё, что над ним, поднимаются выше */
+.sh3.is-a0 .sh3__sheet--0{--bend:78;--dim:0}.sh3.is-a0 .sh3__sheet--1{--bend:30}.sh3.is-a0 .sh3__sheet--2{--bend:22}.sh3.is-a0 .sh3__sheet--3{--bend:14}
+.sh3.is-a1 .sh3__sheet--0{--bend:87}.sh3.is-a1 .sh3__sheet--1{--bend:66;--dim:0}.sh3.is-a1 .sh3__sheet--2{--bend:27}.sh3.is-a1 .sh3__sheet--3{--bend:19}
+.sh3.is-a2 .sh3__sheet--0{--bend:89}.sh3.is-a2 .sh3__sheet--1{--bend:81}.sh3.is-a2 .sh3__sheet--2{--bend:60;--dim:0}.sh3.is-a2 .sh3__sheet--3{--bend:21}
+.sh3.is-a3 .sh3__sheet--0{--bend:89}.sh3.is-a3 .sh3__sheet--1{--bend:82}.sh3.is-a3 .sh3__sheet--2{--bend:75}.sh3.is-a3 .sh3__sheet--3{--bend:52;--dim:0}
+@media (max-width:1024px){.fan-wrap .sh3{position:relative;inset:auto;height:36em;font-size:1.85vw}.sh3__plane{left:57%;top:62%}}
 /* Шаги без фото: крупная цифра, тонкая линия, свободные отступы */
 .steps{gap:0 48px}
 .step{padding:0 0 8px}
@@ -986,39 +1015,15 @@ a,button{transition:color var(--dur) var(--ease)}
     </div>
   </div>
   <div class="fan-wrap" data-anim="right">
-      <svg class="fan" viewBox="-150 -70 1150 800" preserveAspectRatio="xMaxYMax meet" role="img" aria-label="Слои каменного шпона: камень, полимерная смола, стекловолокно, полимерная смола">
-        <defs>
-          <clipPath id="fanClip"><path d="M250 130 L735 5 A210 210 0 0 0 1000 250 L1000 760 L800 760 Q340 660 250 130 Z"></path></clipPath>
-          <linearGradient id="fanLight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".2"></stop><stop offset=".45" stop-color="#FFFFFF" stop-opacity="0"></stop><stop offset="1" stop-color="#000000" stop-opacity=".5"></stop></linearGradient>
-          <pattern id="fanMesh" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#EFECE4"></rect><path d="M0 .7H10M.7 0V10" stroke="#9C988D" stroke-width="1.4"></path></pattern>
-          <pattern id="fanResin" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#2B2422"></rect><circle cx="1.5" cy="1.5" r=".8" fill="#4A3F3A"></circle><circle cx="4.5" cy="4.5" r=".8" fill="#3B322E"></circle></pattern>
-          <pattern id="fanResin2" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#1A1614"></rect><path d="M0 3H6" stroke="#2E2724" stroke-width="1"></path></pattern>
-        </defs>
-        <g class="fan__sheet {{fan3.cls}}" style="transform: rotate({{fan3.rot}}deg)" onMouseEnter="{{fan3.pick}}" onClick="{{fan3.pick}}">
-          <path d="M250 130 L735 5 A210 210 0 0 0 1000 250 L1000 760 L800 760 Q340 660 250 130 Z" transform="translate(6 7)" fill="{{fan3.edge}}"></path>
-          <path d="M250 130 L735 5 A210 210 0 0 0 1000 250 L1000 760 L800 760 Q340 660 250 130 Z" fill="url(#fanResin2)"></path>
-          <path d="M250 130 L735 5 A210 210 0 0 0 1000 250 L1000 760 L800 760 Q340 660 250 130 Z" fill="url(#fanLight)"></path>
-          <path d="M250 130 L735 5 A210 210 0 0 0 1000 250 L1000 760 L800 760 Q340 660 250 130 Z" fill="none" stroke="#FFFFFF" stroke-opacity=".3" stroke-width="1.5"></path>
-        </g>
-        <g class="fan__sheet {{fan2.cls}}" style="transform: rotate({{fan2.rot}}deg)" onMouseEnter="{{fan2.pick}}" onClick="{{fan2.pick}}">
-          <path d="M250 130 L735 5 A210 210 0 0 0 1000 250 L1000 760 L800 760 Q340 660 250 130 Z" transform="translate(6 7)" fill="{{fan2.edge}}"></path>
-          <path d="M250 130 L735 5 A210 210 0 0 0 1000 250 L1000 760 L800 760 Q340 660 250 130 Z" fill="url(#fanMesh)"></path>
-          <path d="M250 130 L735 5 A210 210 0 0 0 1000 250 L1000 760 L800 760 Q340 660 250 130 Z" fill="url(#fanLight)"></path>
-          <path d="M250 130 L735 5 A210 210 0 0 0 1000 250 L1000 760 L800 760 Q340 660 250 130 Z" fill="none" stroke="#FFFFFF" stroke-opacity=".3" stroke-width="1.5"></path>
-        </g>
-        <g class="fan__sheet {{fan1.cls}}" style="transform: rotate({{fan1.rot}}deg)" onMouseEnter="{{fan1.pick}}" onClick="{{fan1.pick}}">
-          <path d="M250 130 L735 5 A210 210 0 0 0 1000 250 L1000 760 L800 760 Q340 660 250 130 Z" transform="translate(6 7)" fill="{{fan1.edge}}"></path>
-          <path d="M250 130 L735 5 A210 210 0 0 0 1000 250 L1000 760 L800 760 Q340 660 250 130 Z" fill="url(#fanResin)"></path>
-          <path d="M250 130 L735 5 A210 210 0 0 0 1000 250 L1000 760 L800 760 Q340 660 250 130 Z" fill="url(#fanLight)"></path>
-          <path d="M250 130 L735 5 A210 210 0 0 0 1000 250 L1000 760 L800 760 Q340 660 250 130 Z" fill="none" stroke="#FFFFFF" stroke-opacity=".3" stroke-width="1.5"></path>
-        </g>
-        <g class="fan__sheet {{fan0.cls}}" style="transform: rotate({{fan0.rot}}deg)" onMouseEnter="{{fan0.pick}}" onClick="{{fan0.pick}}">
-          <path d="M250 130 L735 5 A210 210 0 0 0 1000 250 L1000 760 L800 760 Q340 660 250 130 Z" transform="translate(6 7)" fill="{{fan0.edge}}"></path>
-          <image href="media/45a4b6890f103d31b881b5c1508ae65d.jpg" x="230" y="-10" width="790" height="790" preserveAspectRatio="xMidYMid slice" clip-path="url(#fanClip)"></image>
-          <path d="M250 130 L735 5 A210 210 0 0 0 1000 250 L1000 760 L800 760 Q340 660 250 130 Z" fill="url(#fanLight)"></path>
-          <path d="M250 130 L735 5 A210 210 0 0 0 1000 250 L1000 760 L800 760 Q340 660 250 130 Z" fill="none" stroke="#FFFFFF" stroke-opacity=".3" stroke-width="1.5"></path>
-        </g>
-      </svg>
+      <div class="sh3 {{shCls}}" role="img" aria-label="Слои каменного шпона: камень, полимерная смола, стекловолокно, полимерная смола">
+        <div class="sh3__plane">
+          <div class="sh3__shadow"></div>
+        <div class="sh3__sheet sh3__sheet--3" onMouseEnter="{{fan3.pick}}" onClick="{{fan3.pick}}"><div class="sh3__flat sh3__tx"></div><div class="sh3__seg sh3__tx k0"><div class="sh3__seg sh3__tx k1"><div class="sh3__seg sh3__tx k2"><div class="sh3__seg sh3__tx k3"><div class="sh3__seg sh3__tx k4"><div class="sh3__seg sh3__tx k5"><div class="sh3__seg sh3__tx k6"><div class="sh3__seg sh3__tx k7"><div class="sh3__seg sh3__tx k8"><div class="sh3__seg sh3__tx k9"><div class="sh3__tail sh3__tx"></div></div></div></div></div></div></div></div></div></div></div></div>
+        <div class="sh3__sheet sh3__sheet--2" onMouseEnter="{{fan2.pick}}" onClick="{{fan2.pick}}"><div class="sh3__flat sh3__tx"></div><div class="sh3__seg sh3__tx k0"><div class="sh3__seg sh3__tx k1"><div class="sh3__seg sh3__tx k2"><div class="sh3__seg sh3__tx k3"><div class="sh3__seg sh3__tx k4"><div class="sh3__seg sh3__tx k5"><div class="sh3__seg sh3__tx k6"><div class="sh3__seg sh3__tx k7"><div class="sh3__seg sh3__tx k8"><div class="sh3__seg sh3__tx k9"><div class="sh3__tail sh3__tx"></div></div></div></div></div></div></div></div></div></div></div></div>
+        <div class="sh3__sheet sh3__sheet--1" onMouseEnter="{{fan1.pick}}" onClick="{{fan1.pick}}"><div class="sh3__flat sh3__tx"></div><div class="sh3__seg sh3__tx k0"><div class="sh3__seg sh3__tx k1"><div class="sh3__seg sh3__tx k2"><div class="sh3__seg sh3__tx k3"><div class="sh3__seg sh3__tx k4"><div class="sh3__seg sh3__tx k5"><div class="sh3__seg sh3__tx k6"><div class="sh3__seg sh3__tx k7"><div class="sh3__seg sh3__tx k8"><div class="sh3__seg sh3__tx k9"><div class="sh3__tail sh3__tx"></div></div></div></div></div></div></div></div></div></div></div></div>
+        <div class="sh3__sheet sh3__sheet--0" onMouseEnter="{{fan0.pick}}" onClick="{{fan0.pick}}"><div class="sh3__flat sh3__tx"></div><div class="sh3__seg sh3__tx k0"><div class="sh3__seg sh3__tx k1"><div class="sh3__seg sh3__tx k2"><div class="sh3__seg sh3__tx k3"><div class="sh3__seg sh3__tx k4"><div class="sh3__seg sh3__tx k5"><div class="sh3__seg sh3__tx k6"><div class="sh3__seg sh3__tx k7"><div class="sh3__seg sh3__tx k8"><div class="sh3__seg sh3__tx k9"><div class="sh3__tail sh3__tx"></div></div></div></div></div></div></div></div></div></div></div></div>
+        </div>
+      </div>
   </div>
 </section>
 
@@ -1157,13 +1162,13 @@ a,button{transition:color var(--dur) var(--ease)}
 </section>
 
 <section id="faq" class="sec sec--tint">
-  <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 56px">
-    <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 22px; align-items: flex-start">
+  <div class="wrap faqg">
+    <div class="faqg__text">
+      <div style="display: flex; flex-direction: column; gap: 22px; align-items: flex-start">
       <h2 class="h2" data-anim="title" data-d="1">Коротко о главном</h2>
       <a class="link" href="faq.html">Все вопросы <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M9 3l5 5-5 5"></path></svg></a>
-      <div class="faq__ph"><img data-anim="wipe" src="media/7dd179f1310a8821806b0d4e7f093dac.jpg" alt="Гостиная с колонной, облицованной каменным шпоном"></div>
-    </div>
-    <div style="flex: 2 1 580px; min-width: 0; border-top: 1px solid var(--c-line)">
+      </div>
+      <div class="faqg__list">
       <sc-for list="{{faq}}" as="q" hint-placeholder-count="6">
         <div style="border-bottom: 1px solid var(--c-line)">
           <button type="button" onClick="{{q.toggle}}" style="width: 100%; min-height: 84px; display: flex; justify-content: space-between; align-items: center; gap: 20px; background: transparent; border: 0; padding: 20px 0; font-family: inherit; font-size: 24px; font-weight: 400; color: inherit; text-align: left; cursor: pointer">
@@ -1173,19 +1178,21 @@ a,button{transition:color var(--dur) var(--ease)}
           <div class="faq__body {{q.bodyCls}}"><div><p style="margin: 0 0 28px; font-size: 19px; line-height: 1.6; color: var(--c-muted); max-width: 700px">{{q.a}}</p></div></div>
         </div>
       </sc-for>
+      </div>
     </div>
+    <div class="faq__ph"><img data-anim="wipe" src="media/7dd179f1310a8821806b0d4e7f093dac.jpg" alt="Гостиная с колонной, облицованной каменным шпоном"></div>
   </div>
 </section>
 
 <section id="partners" class="px" style="min-height: 520px; display: flex; align-items: center; color: var(--c-cream); background: var(--c-dark-2)">
-  <img class="px__img" data-parallax="-0.16" src="media/b6c4ebcf260e60fc9ddf8628b1c037ad.jpg" alt="Лобби с колоннами, облицованными каменным шпоном">
+  <img class="px__img" data-parallax="-0.16" src="media/001cd2481dad91ef06acca3b63596a13.jpg" alt="Стена, облицованная серым каменным шпоном, и растение">
   <div class="shade" style="background: linear-gradient(90deg, rgba(36,26,20,.92) 0%, rgba(36,26,20,.6) 55%, rgba(36,26,20,.3) 100%)"></div>
-  <div class="wrap" style="position: relative; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between; padding-top: 80px; padding-bottom: 80px">
+  <div class="wrap" style="position: relative; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between; padding-top: 30px; padding-bottom: 30px">
     <div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
       <h2 class="h2">Дизайнерам, архитекторам<br>и строителям</h2>
       <p class="lead" data-anim="up" data-d="2" style="color: var(--c-on-dark)">Условия: скидка / образцы / бонус за объект</p>
+      <a class="btn btn--sand" style="align-self: flex-start; margin-top: 14px" href="partner.html"><span class="btn__in">Стать партнёром</span><span class="btn__in btn__in--hover" aria-hidden="true">Стать партнёром</span></a>
     </div>
-    <a class="btn btn--sand" href="partner.html"><span class="btn__in">Стать партнёром</span><span class="btn__in btn__in--hover" aria-hidden="true">Стать партнёром</span></a>
   </div>
 </section>
 
@@ -1579,7 +1586,7 @@ class Component extends DCLogic {
       rootCls, setRoot: this.setRoot, types, tabs, prods, chips, faq, uses, gallery, benefits, layers, steps, compare, reviews, shops, articles,
       reviewTracks: [{ items: reviews }, { items: reviews }],
       clip0: this.state.clip === 0 ? 'is-on' : '', clip1: this.state.clip === 1 ? 'is-on' : '', clip2: this.state.clip === 2 ? 'is-on' : '',
-      fan0: fan[0], fan1: fan[1], fan2: fan[2], fan3: fan[3], cmp, openModal, closeModal: () => { this.setState({ modal: false }); setTimeout(() => { const f = this.root && this.root.querySelector('.modal__card'); if (f) { f.querySelectorAll('.fl.is-err').forEach((el) => el.classList.remove('is-err')); if (f.classList.contains('is-sent')) { f.classList.remove('is-sent'); f.querySelectorAll('input[name="name"],input[name="phone"]').forEach((i) => { i.value = ''; }); } } }, 500); }, modalCls: this.state.modal ? 'is-open' : '', hasProduct: !!this.state.product, product: this.state.product || { name: '', price: '', img: '' }, modalTitle: this.state.product ? 'Заявка на товар' : 'Оставить заявку',
+      shCls: 'is-a' + layerIdx, fan0: fan[0], fan1: fan[1], fan2: fan[2], fan3: fan[3], cmp, openModal, closeModal: () => { this.setState({ modal: false }); setTimeout(() => { const f = this.root && this.root.querySelector('.modal__card'); if (f) { f.querySelectorAll('.fl.is-err').forEach((el) => el.classList.remove('is-err')); if (f.classList.contains('is-sent')) { f.classList.remove('is-sent'); f.querySelectorAll('input[name="name"],input[name="phone"]').forEach((i) => { i.value = ''; }); } } }, 500); }, modalCls: this.state.modal ? 'is-open' : '', hasProduct: !!this.state.product, product: this.state.product || { name: '', price: '', img: '' }, modalTitle: this.state.product ? 'Заявка на товар' : 'Оставить заявку',
       setMap: this.setMap, mapYa: 'https://yandex.uz/maps/?pt=' + curLL[1] + ',' + curLL[0] + '&z=17&l=map', mapGg: 'https://www.google.com/maps/search/?api=1&query=' + curLL[0] + ',' + curLL[1], mapCls: this.state.mapOut ? 'is-out' : '', mapT: this.state.mapOut ? 'translate(-50%, -50%) scale(0.66) translate(0%, 0%)' : 'translate(-50%, -50%) scale(1.3) translate(' + (50 - mapP.x).toFixed(2) + '%, ' + (50 - mapP.y).toFixed(2) + '%)', yes: true,
       send: (e) => {
         // Макет: данные никуда не уходят, показываем только проверку и экран успеха
