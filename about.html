@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rock Stone — о компании</title>
 <meta name="robots" content="noindex, nofollow">
-<script src="./support.js?v=mx5xvd4a"></script>
+<script src="./support.js?v=mx5y92cd"></script>
 </head>
 <body>
 <x-dc>
@@ -798,12 +798,8 @@ footer .nav-link:hover{color:var(--c-accent)!important}
 .dir--cur .dir__txt{color:var(--c-ink)}
 .dir--cur .dir__tag{color:var(--c-accent)}
 .dir--cur:hover{background:var(--c-champ)}
-.abt-cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,104px);align-items:center}
-.abt-cta__btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}
-.abt-cta__ph{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:2px;background:var(--c-champ)}
-.abt-cta__ph img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
 @media (max-width:1024px){
-  .abt__head,.dirs__head,.abt-cta{grid-template-columns:minmax(0,1fr)}
+  .abt__head,.dirs__head{grid-template-columns:minmax(0,1fr)}
   .abt__facts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .abt__fact:nth-child(3){padding-left:0;border-left:0}
   .abt__fact:nth-child(n+3){margin-top:28px;border-top:1px solid var(--c-line)}
@@ -815,7 +811,6 @@ footer .nav-link:hover{color:var(--c-accent)!important}
   .abt{padding-top:18px}
   .abt__ph{aspect-ratio:4/3}
   .abt__fact span{font-size:15px}
-  .abt-cta__btns .btn{width:100%}
 }
 /* ===== АДАПТИВ ===== */
 .burger{display:none}.only-m{display:none}
@@ -989,20 +984,6 @@ footer .nav-link:hover{color:var(--c-accent)!important}
   </div>
 </section>
 
-<section class="sec" id="visit" style="background: var(--c-surface); color: var(--c-ink)">
-  <div class="wrap abt-cta">
-    <div style="display: flex; flex-direction: column; gap: 22px">
-      <h2 class="h2" data-anim="title">Посмотрите камень вживую</h2>
-      <p class="lead" data-anim="up" data-d="2" style="max-width: 560px">Образцы каменного шпона есть в наших шоурумах в Ташкенте — приезжайте, покажем текстуры и поможем с выбором.</p>
-      <div class="abt-cta__btns" data-anim="up" data-d="3">
-        <a class="btn btn--dark" href="contacts.html#showrooms"><span class="btn__in">Адреса шоурумов</span><span class="btn__in btn__in--hover" aria-hidden="true">Адреса шоурумов</span></a>
-        <a class="btn btn--dark" href="catalog.html" style="background: transparent; color: var(--c-ink); box-shadow: inset 0 0 0 1px var(--c-line)"><span class="btn__in">Перейти в каталог</span><span class="btn__in btn__in--hover" aria-hidden="true">Перейти в каталог</span></a>
-      </div>
-    </div>
-    <div class="abt-cta__ph"><img data-anim="wipe" src="media/420b74e1608d328e714016cdb4fa74b0.jpg" alt="Стена шоурума из тёмного каменного шпона со светящейся надписью «Каменный шпон»"></div>
-  </div>
-</section>
-
 <section class="cta">
   <div class="wrap cta__in">
     <div class="cta__txt">
@@ -1082,7 +1063,7 @@ footer .nav-link:hover{color:var(--c-accent)!important}
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"motion":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":3600}}'>
+<script type="text/x-dc" data-dc-script data-props='{"motion":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":2900}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
