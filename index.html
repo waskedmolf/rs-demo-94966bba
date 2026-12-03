@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rock Stone — каменный шпон в Ташкенте</title>
 <meta name="robots" content="noindex, nofollow">
-<script src="./support.js?v=mx5yl75d"></script>
+<script src="./support.js?v=mx799rzh"></script>
 </head>
 <body>
 <x-dc>
@@ -764,6 +764,23 @@ footer .nav-link:hover{color:var(--c-accent)!important}
 .cmp__card--top{background-color:var(--c-champ);color:var(--c-ink)}
 .cmp__card--top .cmp__track{background:rgba(46,34,27,.16)}
 .cmp__card--top .cmp__fill{background:var(--c-accent)}
+/* ===== Полоса видео под блоком «Камень, который можно согнуть» ===== */
+.vrow{padding-bottom:100px}
+.vrow__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.vrow__item{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:var(--c-champ);text-decoration:none}
+/* ролик прижат к верху и чуть увеличен: нижняя часть кадра с вшитым логотипом остаётся за рамкой */
+.vrow__item video{position:absolute;left:-6%;top:0;display:block;width:112%;height:auto;pointer-events:none}
+.vrow__item::after{content:"";position:absolute;inset:0;background:rgba(30,25,22,.18);transition:background var(--dur) var(--ease)}
+.vrow__go{position:absolute;inset:0;z-index:1;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;text-align:center;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:0;transform:translateY(8px);transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.vrow__item:hover::after,.vrow__item:focus-visible::after{background:rgba(30,25,22,.55)}
+.vrow__item:hover .vrow__go,.vrow__item:focus-visible .vrow__go{opacity:1;transform:none}
+@media (max-width:768px){.vrow__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}}
+/* на телефоне наведения нет — подпись всегда видна внизу ролика */
+@media (hover:none){
+  .vrow__item::after{background:linear-gradient(180deg,rgba(30,25,22,.1) 55%,rgba(30,25,22,.7) 100%)}
+  .vrow__go{opacity:1;transform:none;inset:auto 0 0 0;flex-direction:row;gap:8px;padding:12px;font-size:10px;letter-spacing:.12em}
+  .vrow__go svg{width:16px;height:16px}
+}
 /* ===== АДАПТИВ ===== */
 .burger{display:none}.only-m{display:none}
 @media (max-width:1024px){
@@ -905,8 +922,8 @@ footer .nav-link:hover{color:var(--c-accent)!important}
     <h1 class="h-display" data-anim="up" data-d="1" style="max-width: 980px">Натуральный камень в&#160;вашем интерьере</h1>
     <p data-anim="up" data-d="2" style="margin: 0; max-width: 520px; font-size: clamp(18px, 1.6vw, 23px); line-height: 1.5; color: var(--c-on-dark)"><span class="only-d">Тонкий срез горной породы толщиной в несколько миллиметров. Стены, камины, мебель и фасады — с фактурой, которую невозможно повторить.</span><span class="only-m">Тонкий срез горной породы для стен, мебели и фасадов.</span></p>
     <div class="hero__btns" data-anim="up" data-d="3" style="display: flex; flex-wrap: wrap; gap: 14px">
-      <a class="btn btn--sand" href="#types"><span class="btn__in">Выбрать камень</span><span class="btn__in btn__in--hover" aria-hidden="true">Выбрать камень</span></a>
-      <a class="btn btn--line" href="#projects"><span class="btn__in">Смотреть интерьеры</span><span class="btn__in btn__in--hover" aria-hidden="true">Смотреть интерьеры</span></a>
+      <a class="btn btn--sand" href="#catalog"><span class="btn__in">Выбрать камень</span><span class="btn__in btn__in--hover" aria-hidden="true">Выбрать камень</span></a>
+      <a class="btn btn--line" href="gallery.html"><span class="btn__in">Наши работы</span><span class="btn__in btn__in--hover" aria-hidden="true">Наши работы</span></a>
     </div>
   </div>
 
@@ -919,7 +936,7 @@ footer .nav-link:hover{color:var(--c-accent)!important}
   </div>
 </section>
 
-<section class="sec" style="position: relative; overflow: hidden">
+<section class="sec" style="position: relative; overflow: hidden; padding-bottom: clamp(64px, 6vw, 100px)">
   <div class="wrap" style="display: flex; flex-wrap: wrap; gap: clamp(40px, 6vw, 110px); align-items: center">
     <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 30px">
       <h2 class="h2" data-anim="title">Камень, который можно согнуть</h2>
@@ -939,35 +956,6 @@ footer .nav-link:hover{color:var(--c-accent)!important}
         <div class="col__item"><img data-anim="wipe-up" src="media/2efdfb1883e3b7f1cae1ee99efd18880.jpg" alt="Стена с панно из каменного шпона и подсветкой" style="aspect-ratio: 4 / 5"></div>
         <div class="col__item"><img data-anim="wipe-up" src="media/edc0d8ab8e6217a2aa53a4efd1305f5d.jpg" alt="Стойка из прозрачного каменного шпона с подсветкой" style="aspect-ratio: 3 / 4"></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="types" id="types">
-  <div class="types__track">
-    <div class="types__pane">
-      <sc-for list="{{types}}" as="t" hint-placeholder-count="3">
-        <article class="types__panel {{t.cls}}">
-          <img class="types__bg" src="{{t.bg}}" alt="{{t.alt}}">
-          <div class="shade" style="background: linear-gradient(90deg, rgba(30,25,22,.92) 0%, rgba(30,25,22,.62) 42%, rgba(30,25,22,.12) 100%)"></div>
-          <div class="shade" style="background: linear-gradient(180deg, transparent 55%, rgba(30,25,22,.8) 100%)"></div>
-          <img class="types__inset" src="{{t.inset}}" alt="{{t.insetAlt}}">
-          <div class="types__content">
-            <div class="wrap types__text" style="display: flex; flex-direction: column; gap: 22px; padding-top: 120px; padding-bottom: 88px; align-items: flex-start">
-              <h2 style="margin: 0; font-weight: 300; font-size: clamp(44px, 6vw, 96px); line-height: 1.12; padding-bottom: .06em; max-width: 760px">{{t.title}}</h2>
-              <p style="margin: 0; max-width: 520px; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.55; color: var(--c-on-dark)">{{t.text}}</p>
-              <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px">
-                <sc-for list="{{t.specs}}" as="s" hint-placeholder-count="3"><li style="font-size: 14px; letter-spacing: .06em; padding: 10px 18px; border: 1px solid rgba(255,245,232,.4); border-radius: 999px">{{s}}</li></sc-for>
-              </ul>
-              <a class="btn btn--sand" href="catalog.html" style="margin-top: 10px"><span class="btn__in">{{t.cta}}</span><span class="btn__in btn__in--hover" aria-hidden="true">{{t.cta}}</span></a>
-            </div>
-          </div>
-        </article>
-      </sc-for>
-      <div class="types__nav" aria-hidden="true">
-        <sc-for list="{{types}}" as="t" hint-placeholder-count="3"><span class="types__dot {{t.dot}}">{{t.short}}</span></sc-for>
-      </div>
-      <div class="types__bar" aria-hidden="true"><span></span></div>
     </div>
   </div>
 </section>
@@ -1014,8 +1002,17 @@ footer .nav-link:hover{color:var(--c-accent)!important}
       <div style="display: flex; flex-direction: column; gap: 22px; max-width: 760px">
         <h2 class="h2" data-anim="title" data-d="1">Представьте его у себя дома</h2>
       </div>
-      <p class="lead" data-anim="up" data-d="2" style="max-width: 380px">Выберите, где нужен камень, — откроются наши работы в этой категории.</p>
     </div>
+  </div>
+  <div class="vrow wrap" aria-label="Видео Rock Stone">
+  <div class="vrow__grid" data-anim="up">
+    <a class="vrow__item" href="https://www.instagram.com/potolok.uz/" target="_blank" rel="noopener" aria-label="Видео: арки из каменного шпона с подсветкой — перейти в Instagram"><video src="media/1be7b65a3b25ce68292cc6b1304707a7.mp4" muted="{{yes}}" loop="{{yes}}" playsInline="{{yes}}" preload="metadata" aria-hidden="true"></video><span class="vrow__go"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17" cy="7" r=".6" fill="currentColor"></circle></svg><span>Перейти в Instagram</span></span></a>
+    <a class="vrow__item" href="https://www.instagram.com/potolok.uz/" target="_blank" rel="noopener" aria-label="Видео: рисунок каменного шпона вблизи — перейти в Instagram"><video src="media/683859b0c82e2e059a30434dd3ce626f.mp4" muted="{{yes}}" loop="{{yes}}" playsInline="{{yes}}" preload="metadata" aria-hidden="true"></video><span class="vrow__go"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17" cy="7" r=".6" fill="currentColor"></circle></svg><span>Перейти в Instagram</span></span></a>
+    <a class="vrow__item" href="https://www.instagram.com/potolok.uz/" target="_blank" rel="noopener" aria-label="Видео: листы каменного шпона на производстве — перейти в Instagram"><video src="media/fd2fae3170f436881a2aadab96bf5dd0.mp4" muted="{{yes}}" loop="{{yes}}" playsInline="{{yes}}" preload="metadata" aria-hidden="true"></video><span class="vrow__go"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17" cy="7" r=".6" fill="currentColor"></circle></svg><span>Перейти в Instagram</span></span></a>
+    <a class="vrow__item" href="https://www.instagram.com/potolok.uz/" target="_blank" rel="noopener" aria-label="Видео: гибкий лист и фасад с каменным шпоном — перейти в Instagram"><video src="media/d21108734494ca9e8d4f66fa83aefab3.mp4" data-end="24.2" muted="{{yes}}" loop="{{yes}}" playsInline="{{yes}}" preload="metadata" aria-hidden="true"></video><span class="vrow__go"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17" cy="7" r=".6" fill="currentColor"></circle></svg><span>Перейти в Instagram</span></span></a>
+  </div>
+  </div>
+  <div class="wrap">
     <div class="acc" data-anim="curtain">
       <sc-for list="{{uses}}" as="u" hint-placeholder-count="4">
         <a class="acc__item" href="gallery.html" aria-label="{{u.title}} — смотреть работы">
@@ -1350,6 +1347,16 @@ class Component extends DCLogic {
     // текущий останавливается только после перехода — резкого обрыва нет.
     const play = (v) => { if (!v) return; v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); };
     setTimeout(() => { const vs = this.root ? this.root.querySelectorAll('.vclip') : []; play(vs[0]); }, 600);
+    // Полоса видео на главной: ролики играют, только пока видны на экране
+    setTimeout(() => {
+      const cv = this.root ? [...this.root.querySelectorAll('.vrow__item video, .vb video')] : [];
+      if (!cv.length) return;
+      // ролик с заставкой в конце зацикливается раньше, чем она начинается (data-end, секунды)
+      cv.forEach((v) => { const end = parseFloat(v.getAttribute('data-end')); if (end) v.addEventListener('timeupdate', () => { if (v.currentTime >= end) v.currentTime = 0; }); });
+      if (!('IntersectionObserver' in window)) { cv.forEach(play); return; }
+      this.vrowIO = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) play(e.target); else e.target.pause(); }), { threshold: 0.15 });
+      cv.forEach((v) => this.vrowIO.observe(v));
+    }, 700);
     this.clipTimer = setInterval(() => {
       const vs = this.root ? this.root.querySelectorAll('.vclip') : [];
       if (vs.length < 2) return;
@@ -1416,6 +1423,7 @@ class Component extends DCLogic {
     setTimeout(() => { if (seq === this.mapSeq) this.setState({ mapPos: i, mapOut: false }); }, 1000);
   }
   componentWillUnmount() {
+    if (this.vrowIO) this.vrowIO.disconnect();
     cancelAnimationFrame(this.rafId);
     clearInterval(this.clipTimer);
   }

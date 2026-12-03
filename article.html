@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rock Stone — статья</title>
 <meta name="robots" content="noindex, nofollow">
-<script src="./support.js?v=mx5yl75d"></script>
+<script src="./support.js?v=mx799rzh"></script>
 </head>
 <body>
 <x-dc>
@@ -764,6 +764,23 @@ footer .nav-link:hover{color:var(--c-accent)!important}
 .cmp__card--top{background-color:var(--c-champ);color:var(--c-ink)}
 .cmp__card--top .cmp__track{background:rgba(46,34,27,.16)}
 .cmp__card--top .cmp__fill{background:var(--c-accent)}
+/* ===== Полоса видео под блоком «Камень, который можно согнуть» ===== */
+.vrow{padding-bottom:100px}
+.vrow__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.vrow__item{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:var(--c-champ);text-decoration:none}
+/* ролик прижат к верху и чуть увеличен: нижняя часть кадра с вшитым логотипом остаётся за рамкой */
+.vrow__item video{position:absolute;left:-6%;top:0;display:block;width:112%;height:auto;pointer-events:none}
+.vrow__item::after{content:"";position:absolute;inset:0;background:rgba(30,25,22,.18);transition:background var(--dur) var(--ease)}
+.vrow__go{position:absolute;inset:0;z-index:1;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;text-align:center;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:0;transform:translateY(8px);transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.vrow__item:hover::after,.vrow__item:focus-visible::after{background:rgba(30,25,22,.55)}
+.vrow__item:hover .vrow__go,.vrow__item:focus-visible .vrow__go{opacity:1;transform:none}
+@media (max-width:768px){.vrow__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}}
+/* на телефоне наведения нет — подпись всегда видна внизу ролика */
+@media (hover:none){
+  .vrow__item::after{background:linear-gradient(180deg,rgba(30,25,22,.1) 55%,rgba(30,25,22,.7) 100%)}
+  .vrow__go{opacity:1;transform:none;inset:auto 0 0 0;flex-direction:row;gap:8px;padding:12px;font-size:10px;letter-spacing:.12em}
+  .vrow__go svg{width:16px;height:16px}
+}
 
 /* ===== СТАТЬЯ ===== */
 .bp{background:var(--c-surface);color:var(--c-ink);padding:28px 0 clamp(72px,8vw,150px)}
@@ -1119,6 +1136,16 @@ class Component extends DCLogic {
     // текущий останавливается только после перехода — резкого обрыва нет.
     const play = (v) => { if (!v) return; v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); };
     setTimeout(() => { const vs = this.root ? this.root.querySelectorAll('.vclip') : []; play(vs[0]); }, 600);
+    // Полоса видео на главной: ролики играют, только пока видны на экране
+    setTimeout(() => {
+      const cv = this.root ? [...this.root.querySelectorAll('.vrow__item video, .vb video')] : [];
+      if (!cv.length) return;
+      // ролик с заставкой в конце зацикливается раньше, чем она начинается (data-end, секунды)
+      cv.forEach((v) => { const end = parseFloat(v.getAttribute('data-end')); if (end) v.addEventListener('timeupdate', () => { if (v.currentTime >= end) v.currentTime = 0; }); });
+      if (!('IntersectionObserver' in window)) { cv.forEach(play); return; }
+      this.vrowIO = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) play(e.target); else e.target.pause(); }), { threshold: 0.15 });
+      cv.forEach((v) => this.vrowIO.observe(v));
+    }, 700);
     this.clipTimer = setInterval(() => {
       const vs = this.root ? this.root.querySelectorAll('.vclip') : [];
       if (vs.length < 2) return;
@@ -1185,6 +1212,7 @@ class Component extends DCLogic {
     setTimeout(() => { if (seq === this.mapSeq) this.setState({ mapPos: i, mapOut: false }); }, 1000);
   }
   componentWillUnmount() {
+    if (this.vrowIO) this.vrowIO.disconnect();
     cancelAnimationFrame(this.rafId);
     clearInterval(this.clipTimer);
   }
