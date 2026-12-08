@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rock Stone — карточка товара</title>
 <meta name="robots" content="noindex, nofollow">
-<script src="./support.js?v=mxeglqw3"></script>
+<script src="./support.js?v=mxei4ffq"></script>
 </head>
 <body>
 <x-dc>
@@ -787,6 +787,10 @@ footer .nav-link:hover,footer .nav-link:focus-visible,footer [style*="color: var
 /* заплатка под надписью: тот же камень, обрезан по рамке надписи — закрывает «окна» букв, пока надпись не погаснет */
 .pre__patch{position:absolute;inset:0;background-color:var(--c-ivory);background-image:linear-gradient(color-mix(in srgb,var(--c-ivory) 22%,transparent),color-mix(in srgb,var(--c-ivory) 22%,transparent)),url(media/f52975cb8b3253d8901fc4e2b3f674a8.jpg);background-size:cover;background-position:center;--ph:calc(var(--pw) * .115);clip-path:inset(calc(50% - var(--ph) / 2 - 3px) calc(50% - var(--pw) / 2 - 3px));transition:opacity 1.5s cubic-bezier(.45,0,.25,1)}
 .pre.is-open .pre__patch{opacity:0}
+@property --ps{syntax:"<number>";inherits:false;initial-value:1}
+.pre{container-type:size}
+.pre__plate{--ps:1;-webkit-mask-size:calc(var(--pw) * var(--ps)) auto,100% 100%;mask-size:calc(var(--pw) * var(--ps)) auto,100% 100%;-webkit-mask-position:calc(50cqw + var(--pw) * (.3217 - .8217 * var(--ps))) calc(50cqh - var(--pw) * (.03583 + .021667 * var(--ps))),center;mask-position:calc(50cqw + var(--pw) * (.3217 - .8217 * var(--ps))) calc(50cqh - var(--pw) * (.03583 + .021667 * var(--ps))),center;will-change:auto}
+.pre.is-open .pre__plate{transform:none;--ps:400;opacity:0;transition:--ps 2s cubic-bezier(.7,0,.86,.28) 1s,opacity 0s linear 3s}
 .pre__word i{filter:brightness(0) invert(.16)}
 /* плашка «каменный шпон» в сравнении */
 .cmp__card--top{background-color:var(--c-champ);color:var(--c-ink)}
